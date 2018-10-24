@@ -56,7 +56,7 @@ What was helpful for me in understanding the overall shape of Electron developme
 **None of these were very helpful in designing our own dev environment** because they are all "use and don't understand" approaches to software development. Going to **first principles** required studying Webpack configuration to see what the tools actually did. The process I followed to gain this understanding looks much like this:
 
 * Look at the `package.json` for each of the boilerplates/tools to see the `scripts` and `dependencies/devDependencies` contents. 
-* Look at the references Webpack configuration. Reading [Webpack Concepts](https://webpack.js.org/concepts/) was an important starting point.
+* Look at the referenced Webpack configuration in the `npm` run scripts. Reading [Webpack Concepts](https://webpack.js.org/concepts/) was an important starting point.
 * Concept: what a bare bones Electron App would look like.
 * Concept: how the order-of-execution in the key source code files of the Electron App.
 * Concept: what the development pipeline tasks are to build and debug an Electron App with the live-reload and debugging features we want.
