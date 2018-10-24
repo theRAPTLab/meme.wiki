@@ -47,18 +47,13 @@ The starting point I used was [Boilerplates and CLIs](https://electronjs.org/doc
 What was helpful for me in understanding the overall shape of Electron development was installing 6 different repos that purportedly all did the same thing. These packages were:
 
 * electron-forge: A binary package that's supposed to be an easy way to scaffold a new Electron project, but it is currently between versions. You use it from the command line. The version 6 beta is the current branch, but is difficult to install and is not a good candidate for our project because of its broken state.
-
 * electron-builder: A binary package similar to electron-forge, but more of an eye toward packaging, deploying, and updating an Electron app on multiple desktop and server platforms. It is worthwhile to see its feature set that goes beyond basic Electron to get an idea of what you could do, but it is for the advanced user. It uses several other Electron Userland tools like electron-compile (a packager, I believe).
-
 * electron-webpack-quick-start: This is a boilerplate, not a tool, meaning it's essentially a `package.json` file with some included "hello world" examples that you can immediately run as an Electron App. Behind-the-scenes it just uses electron-builder.
-
 * electron-quickstart: Another variation on boilerplate.
-
 * electron-react-boilerplate: Another variation on boilerplate, but with REACT added. This is like electron-quickstart with additional Webpack configuration to include React. 
-
 * electron-react-webpack-boilerplate: Another variation on boilerplate, but with Webpack and REACT added. This really does the same thing as electron-react-boilerplate, but just has a similar name and a different `package.json` script setup. 
 
-None of these were really helpful for building our own development building environment, or very useful for understanding how to organize it. This required studying Webpack configuration and seeing what the tools actually did. The process I followed looked like this:
+**None of these were very helpful in designing our own dev environment** because they are all "use and don't understand" approaches to software development. Going to **first principles** required studying Webpack configuration to see what the tools actually did. The process I followed to gain this understanding looks much like this:
 
 * Look at the `package.json` for each of the boilerplates/tools to see the `scripts` and `dependencies/devDependencies` contents. 
 * Look at the references Webpack configuration. Reading [Webpack Concepts](https://webpack.js.org/concepts/) was an important starting point.
