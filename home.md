@@ -19,5 +19,5 @@ This repo, `MEME-PROTO` is the prototype boilerplate to create all of those feat
 
 See [Development Updates](dev-insights) for current state of the project:
 
-* [What Is Electron?](dev-insights#001-what-is-electron)
-* [Proposed Boilerplate](dev-insights#002-proposed-boilerplate)
+* Entry 001 [What Is Electron?](dev-insights#001-what-is-electron)
+* Entry 002 [Proposed Boilerplate](dev-insights#002-proposed-boilerplate)
