@@ -38,7 +38,7 @@ Important Webpack Concepts:
 * Concept: Webpack has "plugins", which can hook into different stages of the Webpack lifecycle. See the list of [available plugins](https://webpack.js.org/plugins/), or for deeper understanding  see the [API Reference](https://webpack.js.org/api/) for the various Compiler and Compilation hooks available. 
 * Concept: Webpack configuration files are often designed to be "merged" together, so you need to understand the `webpack-merge` *and* Webpack's default values to make any sense of it. You also need to understand the concepts above.
 
-### Electron Userland
+### The Untamed Electron Userland
 
 I mentioned earlier that there are various official "userland" tools. These are packages that area not part of the actual Electron library, but use it or extend it. They are not good for developing a working understanding of how the tooling all fits together.
 
