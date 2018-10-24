@@ -22,7 +22,7 @@ More advanced web app development uses a build tool like Webpack, which is desig
 * Webpack automagically rewrites individual .JS files into  into a compact "bundle" file that is ready for use in a web server. 
 * Webpack *only* makes bundles, but it can also do transformation as it bundles (e.g. converting JSX to JS through Babel) through its extensive "loaders" and "plugins" ecosystem.
 * Webpack itself does not handle development serving or livereloading, but `webpack-dev-server` is a utility that does this.
-* Webpack is often invoked through NPM scripts defined in `package.json`, which acts as the primary task runner for common tasks.
+* Webpack is often invoked through NPM scripts defined in `package.json`, which acts as the primary task runner for development compilation and debugging tasks.
 
 Important Webpack Concepts:
 
@@ -34,10 +34,16 @@ Important Webpack Concepts:
 * Concept: Webpack has "plugins", which can hook into different stages of the Webpack lifecycle. See the list of [available plugins](https://webpack.js.org/plugins/), or for deeper understanding  see the [API Reference](https://webpack.js.org/api/) for the various Compiler and Compilation hooks available. 
 * Concept: Webpack configuration files are often designed to be "merged" together, so you need to understand the `webpack-merge` *and* Webpack's default values to make any sense of it. You also need to understand the concepts above.
 
-After incorporating Webpack into our development workflow, we have the following **tasks** to implement through NPM:
+After incorporating Webpack into our development workflow, we have the following **tasks** to implement through the `npm run` script interface:
 
-* BUILD:APP uses Webpack to create the bundled javascript, assets, and html page for the Electron App. The bundle is written to a 'dist' folder.
-* BUILD:WEB uses Webpack to create the bundled javascript, assets, and html pages for the Web App, which is a different set of files that are served from our Express server.
-* BUILD invokes BUILD:APP and BUILD:WEB
-* DEV invokes BUILD, then launches the Electron binary with the MainProcess program `main.js`. MainProcess opens a BrowserWindow that loads the ElectronApp html file from 'dist' and enables "live reloading" on all ElectronApp, WebApp, and MainProcess files. MainProcess also spawns the AppServer and UNISYS socket service.
-* PACKAGE creates an installable stand-alone package.
+* **BUILD:APP** uses Webpack to create the bundled javascript, assets, and html page for the Electron App. The bundle is written to a 'dist' folder.
+* **BUILD:WEB** uses Webpack to create the bundled javascript, assets, and html pages for the Web App, which is a different set of files that are served from our Express server.
+* **BUILD** invokes BUILD:APP and BUILD:WEB
+* **DEV** invokes BUILD, then launches the Electron binary with the MainProcess program `main.js`. MainProcess opens a BrowserWindow that loads the ElectronApp html file from 'dist' and enables "live reloading" on all ElectronApp, WebApp, and MainProcess files. MainProcess also spawns the AppServer and UNISYS socket service.
+* **PACKAGE** creates an installable stand-alone package.
+* **CLEAN** removes the 'dist' directory
+* **CLEAN:RUNTIME** removes the 'dist' directory and also any runtime data files
+* **DEV:INSTALL** runs the necessary `npm ci` command on first-time use
+* **DEV:INSTALL:CLEAN** removes the `node_modules` folder then runs DEV:INSTALL
+* (opt) **DEBUG** invokes DEV with additional debugging support
+* (opt) **TEST** runs tests (regimen to be defined)
