@@ -2,7 +2,9 @@ This is a log of developer insights and progress.
 
 ### Entry 1: What is Electron?
 
-Online references do a poor job of differentiating Electron from Electron tooling and utilities. Complicating the picture is understanding how Webpack works (dev tool) with `node` (dev tool) and `npm` (dev package tool). Even the "official" tools overlap in their purpose, and reference implementations do not clearly distinguish between the multiple code execution starting points and multiple build stages, many of which have the *same name* but run in a *different context*. As for myself, I'm not familiar with using `npm` as the main build tool interface or with Webpack's build process. 
+Online references do a poor job of differentiating Electron from Electron tooling and utilities. Even the affiliated "userland" related packages (e.g. electron-forge vs electron-builder vs various boilerplates) overlap in purpose, many of which have the *same name* but run in a *different context* even within the same package. Complicating the picture is understanding how Webpack works (dev tool) with `node` (dev tool) and `npm` (dev package tool). 
+
+This is a breakdown of what I think Electron is, how it works with Webpack, and then how both of them work with Node and npm.
 
 #### The Essence of Electron
 
