@@ -1,12 +1,12 @@
 This is a log of developer insights and progress.
 
-### Entry 1: What is Electron?
+## Entry 001: What is Electron?
 
-Online references do a poor job of differentiating Electron from Electron tooling and utilities. Even the affiliated "userland" related packages (e.g. electron-forge vs electron-builder vs various boilerplates) overlap in purpose, many of which have the *same name* but run in a *different context* even within the same package. Complicating the picture is understanding how Webpack works (dev tool) with `node` (dev tool) and `npm` (dev package tool). 
+Online references do a poor job of differentiating Electron from Electron tooling and utilities. Many of the affiliated "userland" related packages (e.g. electron-forge vs electron-builder vs various boilerplates) overlap in purpose and don't describe how they work in a systematic way.  Complicating the picture is understanding how Webpack works (dev tool) with `node` (dev tool) and `npm` (dev package tool), and keeping that separate from Electron and Electron Userland.
 
-This is a breakdown of what I think Electron is, how it works with Webpack, and then how both of them work with Node and npm.
+The following is my hard-won breakdown of what I think Electron is, how it works with Webpack, and how both of them work with Node and npm.
 
-#### The Essence of Electron
+### The Essence of Electron
 
 * The Electron npm package has two parts: a runtime binary that is NodeJS combined with Chromium, and a NodeJS library that provides helpers to integrate with the native operating system.
 * Electron allows you to write web applications using HTML/CSS/JAVASCRIPT that run in "renderer" (browser window) processes that are like tabs in Chrome. These web applications, running in an Electron renderer process, can also access any NodeJS feature! This makes the system very powerful and self-contained.
@@ -18,7 +18,7 @@ A simple Electron app consists of two files: a NodeJS program (e.g. `main.js`) t
 
 Note that your local web pages are accessed as *FILES*, but you can also access assets via HTTP/HTTPS as well. However, since Electron provides *full access to your NodeJS environment*, be careful about what you load.
 
-#### Webpack and Electron
+### Webpack and Electron
 
 More advanced web app development uses a build tool like Webpack, which is designed to be used from the command line. 
 
@@ -38,7 +38,39 @@ Important Webpack Concepts:
 * Concept: Webpack has "plugins", which can hook into different stages of the Webpack lifecycle. See the list of [available plugins](https://webpack.js.org/plugins/), or for deeper understanding  see the [API Reference](https://webpack.js.org/api/) for the various Compiler and Compilation hooks available. 
 * Concept: Webpack configuration files are often designed to be "merged" together, so you need to understand the `webpack-merge` *and* Webpack's default values to make any sense of it. You also need to understand the concepts above.
 
-#### Electron, Webpack, and NPM
+### Electron Userland
+
+I mentioned earlier that there are various official "userland" tools. These are packages that area not part of the actual Electron library, but use it or extend it. They are not good for developing a working understanding of how the tooling all fits together.
+
+The starting point I used was [Boilerplates and CLIs](https://electronjs.org/docs/tutorial/boilerplates-and-clis) on the official Electron website. Boilerplates are command-line development environments that may or may not use one of the Electron Userland packages. Many of them are using out-of-date versions of Electron, out-of-date web tools, and don't describe any of the theory. If you are not already experienced with the way of NodeJS development, Webpack, and the history of web application development practices, it will be difficult to follow because you have to infer the meaning of terms like "production" and "development", and what specifically that means for a Webpack+Electron application. You'll have to know the webapp build process and its typical stages of the transformation pipeline too. 
+
+What was helpful for me in understanding the overall shape of Electron development was installing 6 different repos that purportedly all did the same thing. These packages were:
+
+* electron-forge: A binary package that's supposed to be an easy way to scaffold a new Electron project, but it is currently between versions. You use it from the command line. The version 6 beta is the current branch, but is difficult to install and is not a good candidate for our project because of its broken state.
+
+* electron-builder: A binary package similar to electron-forge, but more of an eye toward packaging, deploying, and updating an Electron app on multiple desktop and server platforms. It is worthwhile to see its feature set that goes beyond basic Electron to get an idea of what you could do, but it is for the advanced user. It uses several other Electron Userland tools like electron-compile (a packager, I believe).
+
+* electron-webpack-quick-start: This is a boilerplate, not a tool, meaning it's essentially a `package.json` file with some included "hello world" examples that you can immediately run as an Electron App. Behind-the-scenes it just uses electron-builder.
+
+* electron-quickstart: Another variation on boilerplate.
+
+* electron-react-boilerplate: Another variation on boilerplate, but with REACT added. This is like electron-quickstart with additional Webpack configuration to include React. 
+
+* electron-react-webpack-boilerplate: Another variation on boilerplate, but with Webpack and REACT added. This really does the same thing as electron-react-boilerplate, but just has a similar name and a different `package.json` script setup. 
+
+None of these were really helpful for building our own development building environment, or very useful for understanding how to organize it. This required studying Webpack configuration and seeing what the tools actually did. The process I followed looked like this:
+
+* Look at the `package.json` for each of the boilerplates/tools to see the `scripts` and `dependencies/devDependencies` contents. 
+* Look at the references Webpack configuration. Reading [Webpack Concepts](https://webpack.js.org/concepts/) was an important starting point.
+* Concept: what a bare bones Electron App would look like.
+* Concept: how the order-of-execution in the key source code files of the Electron App.
+* Concept: what the development pipeline tasks are to build and debug an Electron App with the live-reload and debugging features we want.
+* Concept: how the MEME WebApp, which is based on PLAE and NetCreate, differs from the basic Electron App.
+* Concept: designate places in the pipeline and order-of-execution that insert our WebApp into ElectronApp with all desired features.
+
+---
+
+## Entry 002: Proposed use of Electron, Webpack, and NPM
 
 After incorporating Webpack into our development workflow, we have the following **tasks** to implement through the `npm run` script interface:
 
