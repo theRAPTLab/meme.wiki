@@ -4,17 +4,19 @@ This is a log of developer insights and progress.
 
 Online references do a poor job of differentiating Electron from Electron tooling and utilities. Complicating the picture is understanding how Webpack works (dev tool) with `node` (dev tool) and `npm` (dev package tool). Even the "official" tools overlap in their purpose, and reference implementations do not clearly distinguish between the multiple code execution starting points and multiple build stages, many of which have the *same name* but run in a *different context*. As for myself, I'm not familiar with using `npm` as the main build tool interface or with Webpack's build process. 
 
-This is what Electron is:
+This is what I think Electron is:
 
 * The Electron npm package has two parts: a runtime binary that is NodeJS combined with Chromium, and a NodeJS library that provides helpers to integrate with the native operating system.
 * Electron allows you to write web applications using HTML/CSS/JAVASCRIPT that run in "renderer" (browser window) processes that are like tabs in Chrome. These web applications, running in an Electron renderer process, can also access any NodeJS feature! This makes the system very powerful and self-contained.
 * To write Electron code, you require the 'electron' library in your NodeJS program, then access its various helper objects to spawn Browser Windows and access operating system features. In this way, you can make your web application work like a desktop app.
 * To distribute an Electron App, you bundle the Electron runtime binary with your files. There is a separate tool called electron-builder that will automate this process for you.
-* Likewise, there are many other tools that purport to simplify Electron development for you. However, these tools are *NOT* part of Electron and can be highly misleading.
+* Likewise, there are many other tools that purport to simplify Electron development for you. However, these tools are *NOT* part of Electron and do not help you develop an understanding of essential Electron development concepts. If anything they obfuscate what Electron actually does using out-of-date tools and documentation. 
 
 A simple Electron app consists of two files: a NodeJS program (e.g. `main.js`) that uses the `electron` library to open an HTML file (e.g. `index.html`) into a Chromium BrowserWindow. The HTML file can then load its own assets (javascript, css, etc) like any web page running in the Chrome browser. The additional superpower that Electron-hosted web pages gain is access to the NodeJS environment in client-side Javascript, meaning your web page can do all kinds of interesting things that are usually forbidden by the browser for security reasons. 
 
 Note that your local web pages are accessed as *FILES*, but you can also access assets via HTTP/HTTPS as well. However, since Electron provides *full access to your NodeJS environment*, be careful about what you load.
+
+#### Webpack and Electron
 
 More advanced web app development uses a build tool like Webpack, which is designed to be used from the command line. 
 
