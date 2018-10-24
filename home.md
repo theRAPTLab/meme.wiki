@@ -17,4 +17,7 @@ The current R&D we're doing is to use **Electron** as a packaging tool to bundle
 
 This repo, `MEME-PROTO` is the prototype boilerplate to create all of those features. Once this is stable, we will create a clean version for the `MEME` tool itself. 
 
-See [Development Updates](dev-updates) for current state of the project.
+See [Development Updates](dev-updates) for current state of the project:
+
+* [What Is Electron?](/inq-seeds/boilerplate/wikis/dev-updates#001-what-is-electron)
+* [Proposed Boilerplate](/inq-seeds/boilerplate/wikis/dev-updates#002-proposed-boilerplate)
