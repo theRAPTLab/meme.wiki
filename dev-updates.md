@@ -4,7 +4,7 @@ This is a log of developer insights and progress.
 
 Online references do a poor job of differentiating Electron from Electron tooling and utilities. Complicating the picture is understanding how Webpack works (dev tool) with `node` (dev tool) and `npm` (dev package tool). Even the "official" tools overlap in their purpose, and reference implementations do not clearly distinguish between the multiple code execution starting points and multiple build stages, many of which have the *same name* but run in a *different context*. As for myself, I'm not familiar with using `npm` as the main build tool interface or with Webpack's build process. 
 
-This is what I think Electron is:
+#### The Essence of Electron
 
 * The Electron npm package has two parts: a runtime binary that is NodeJS combined with Chromium, and a NodeJS library that provides helpers to integrate with the native operating system.
 * Electron allows you to write web applications using HTML/CSS/JAVASCRIPT that run in "renderer" (browser window) processes that are like tabs in Chrome. These web applications, running in an Electron renderer process, can also access any NodeJS feature! This makes the system very powerful and self-contained.
@@ -35,6 +35,8 @@ Important Webpack Concepts:
 * Concept: Webpack "tests" tell it how to process each kind of file using a "loader". For example, `.js` files can be handled by `babel-loader` before it's bundled. Here's a list of [available loaders](https://webpack.js.org/loaders/).
 * Concept: Webpack has "plugins", which can hook into different stages of the Webpack lifecycle. See the list of [available plugins](https://webpack.js.org/plugins/), or for deeper understanding  see the [API Reference](https://webpack.js.org/api/) for the various Compiler and Compilation hooks available. 
 * Concept: Webpack configuration files are often designed to be "merged" together, so you need to understand the `webpack-merge` *and* Webpack's default values to make any sense of it. You also need to understand the concepts above.
+
+#### Electron, Webpack, and NPM
 
 After incorporating Webpack into our development workflow, we have the following **tasks** to implement through the `npm run` script interface:
 
