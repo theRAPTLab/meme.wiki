@@ -32,7 +32,7 @@ webpack-dev-server
   --config=./webpack.dev.config.js 
   --mode development
 
-devServer {
+options.devServer {
   contentBase: path.resolve(__dirname,'dist'),
   stats: {
     colors: true, chunks: true, children: false
