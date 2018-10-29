@@ -24,9 +24,13 @@ Tool Chain:
 * npm script also spawns `URNET` system so web applications can access its features
 * no Electron app
 
-BUILD
+
 ```
-webpack-dev-server --hot --host 0.0.0.0 --config=./webpack.dev.config.js --mode development
+webpack-dev-server 
+  --hot 
+  --host 0.0.0.0 
+  --config=./webpack.dev.config.js 
+  --mode development
 
 devServer {
   contentBase: path.resolve(__dirname,'dist'),
@@ -34,7 +38,11 @@ devServer {
     colors: true, chunks: true, children: false
   },
   before() {
-    spawn('electron',['.'], { shell:true, env:process.env, stdio:'inherit' })
+    spawn(
+      'electron',
+      ['.'], 
+      { shell:true, env:process.env, stdio:'inherit' }
+    )
     .on('close',code=> process.exit(0);
     .on('error'), error => console.error(error))
   }
