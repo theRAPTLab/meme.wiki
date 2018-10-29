@@ -12,44 +12,12 @@ It is easy to confuse one environment for another. For most developers, you will
 
 #### Web App Develop
 
-The developer workflow is similar to past projects like NetCreate and PLAE, using command line tools to:
+`npm run dev` performs the following actions:
 
-* compile the web applications and serve from an internal web server
-* provide web app services through the UNISYS (now called UR) system interface
-* watch for changes to web application source code, and automatically refresh client browsers
-
-Tool Chain: 
-
-* npm script spawns `webpack-dev-server` to deliver web applications with livereload
-* npm script also spawns `URNET` system so web applications can access its features
-* no Electron app
-
-
-```
-webpack-dev-server 
-  --hot 
-  --host 0.0.0.0 
-  --config=./webpack.dev.config.js 
-  --mode development
-
-options.devServer {
-  contentBase: path.resolve(__dirname,'dist'),
-  stats: {
-    colors: true, chunks: true, children: false
-  },
-  before() {
-    spawn(
-      'electron',
-      ['.'], 
-      { shell:true, env:process.env, stdio:'inherit' }
-    )
-    .on('close',code=> process.exit(0);
-    .on('error'), error => console.error(error))
-  }
-}
-
-```
-
+* invokes `webpack-dev-server` with configuration options from `config/webpack.web.config.js`
+* **server** entry point is `web-main.js`, which (eventually) will spawn the UR system
+* **client** entry point is `web-index.html`
+* **live reload** is supported with any modifications to the js files
 
 #### Electron Develop
 
