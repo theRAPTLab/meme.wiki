@@ -21,4 +21,5 @@ See [Development Updates](dev-insights) for current state of the project:
 
 * Entry 001 [What Is Electron?](dev-insights#001-what-is-electron)
 * Entry 002 [Proposed Boilerplate](dev-insights#002-proposed-boilerplate)
-* Entry 003 [Workflow](workflow-for-new-developers)
+* [Workflow](workflow-for-new-developers)
+* Entry 003 [Electron Integration](dev-insights#003-electron-integration)
