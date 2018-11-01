@@ -69,14 +69,23 @@ What was helpful for me in understanding the overall shape of Electron developme
 
 After incorporating Webpack into our development workflow, we have the following **tasks** to implement through the `npm run` script interface:
 
-* **BUILD:APP** uses Webpack to create the bundled javascript, assets, and html page for the Electron App. The bundle is written to a 'dist' folder.
-* **BUILD:WEB** uses Webpack to create the bundled javascript, assets, and html pages for the Web App, which is a different set of files that are served from our Express server.
-* **BUILD** invokes BUILD:APP and BUILD:WEB
-* **DEV** invokes BUILD, then launches the Electron binary with the MainProcess program `main.js`. MainProcess opens a BrowserWindow that loads the ElectronApp html file from 'dist' and enables "live reloading" on all ElectronApp, WebApp, and MainProcess files. MainProcess also spawns the AppServer and UNISYS socket service.
-* **PACKAGE** creates an installable stand-alone package.
-* **CLEAN** removes the 'dist' directory
-* **CLEAN:RUNTIME** removes the 'dist' directory and also any runtime data files
-* **DEV:INSTALL** runs the necessary `npm ci` command on first-time use
-* **DEV:INSTALL:CLEAN** removes the `node_modules` folder then runs DEV:INSTALL
-* (opt) **DEBUG** invokes DEV with additional debugging support
-* (opt) **TEST** runs tests (regimen to be defined)
+*REVISED 11/1/2018*
+
+TARGET: webapp accessible via browser, served from a local webserver. The local webserver can be run in a development mode, or deployed as a packaged binary.
+
+* `npm run dev` builds webapp from `src/web-app` through `webpack-dev-server` (WDS); view at localhost:3000. Livereload works for both html and javascript changes. Also writes files to `dist/`, which WDS does not do by default.
+* `npm run electron` builds electronapp from `src/electron-app` and runs it through the Electron binary.
+* `npm run package` creates an installable stand-alone package.
+* `npm run clean` removes the 'dist' directory
+* `npm run clean:runtime` removes the 'dist' and 'runtime' directories that hold saved data.
+* `npm run install` runs the necessary `npm ci` command on first-time use
+* `npm run install:clean` removes the `node_modules` folder then runs DEV:INSTALL
+
+---
+## 003: Electron Integration
+
+The `webpack-dev-server` works well for webapp development, but for Electron to host files with livereload there are a few options:
+
+* use the API version of WDS, with additional `webpack-dev-middleware` options from within `electron-main.js`
+* spawn the CLI version of WDS and its own config file from `electron-main.js`
+* write a custom runtime server that uses `express, `chokidar` and `webpack` (watch mode) for both webapp and electronapp sources. The server has to inject a client script to handle reloads on the client side of things.
