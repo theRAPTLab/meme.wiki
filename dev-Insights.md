@@ -88,4 +88,4 @@ The `webpack-dev-server` works well for webapp development, but for Electron to 
 
 * use the API version of WDS, with additional `webpack-dev-middleware` options from within `electron-main.js`
 * spawn the CLI version of WDS and its own config file from `electron-main.js`
-* write a custom runtime server that uses `express, `chokidar` and `webpack` (watch mode) for both webapp and electronapp sources. The server has to inject a client script to handle reloads on the client side of things.
+* write a custom runtime server that uses `express`, `chokidar` and `webpack` (watch mode) for both webapp and electronapp sources. The server has to inject a client script to handle reloads on the client side of things.
