@@ -20,7 +20,7 @@ An X.509 certificates contains:
 * the "public key" of the "subject" that is used to decrypt the identify information, thus ensuring it has not been modified. See [public key cryptography](https://en.wikipedia.org/wiki/Public-key_cryptography) for a refresher.
 * various other information about the format of the certificate, specific data...not sure yet how this can vary. 
 
-For the purposes of GateKeeper, an application must be "signed" with a "digital signature". This digital signature is specific for the [app bundle](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/BundleTypes/BundleTypes.html#//apple_ref/doc/uid/10000123i-CH101-SW1) which comprises all "runnable code".  
+For the purposes of GateKeeper, an application must be "signed" with a "digital signature". This digital signature is specific for the [app bundle](https://developer.apple.com/library/archive/documentation/CoreFoundation/Conceptual/CFBundles/BundleTypes/BundleTypes.html#//apple_ref/doc/uid/10000123i-CH101-SW1) which comprises all "runnable code". When you double-click an app icon in the Finder to run it, you are clicking on an app bundle file.
 
 An application's digital signature is commonly called a "code signature", and contains:
 
@@ -28,7 +28,9 @@ An application's digital signature is commonly called a "code signature", and co
 * A "digital signature" for the developer, which is a certificate as described above. Importantly, it contains the public key that can be used to decrypt the seal.
 * A set of "code requirements", which is Apple's terminology for the way GateKeeper will conduct its validation of the app. Code requirements are written in a language of their own.
 
-To sign an app, XCODE provides a command-line utility called `codesign` that is used to write, verify, and display a code signature for an app bundle. The syntax looks like this:
+To sign an app, XCODE provides a command-line utility called `codesign` that is used to write, verify, and display a code signature for an app bundle. Essentially, `codesign` scans the app bundle's runnable code, creates the code signature, then attaches the code signature to the bundle.
+
+The syntax looks like this:
 ```
 codesign --sign SIGNER [--identifier APP_IDENTITY] [-r CODEREQ] [-fv] [path ...]
 ```
