@@ -34,6 +34,6 @@ codesign --sign SIGNER [--identifier APP_IDENT] [-r CODEREQ] [-fv] [path ...]
 ```
 `SIGNER` is a string used to select which certificate (which represents YOU) in your macOS keychain to use for "signing" the code.
 
-`APP_IDENT` is a string optionally used to set the "unique identifier string" in the code signature. Every app must have a unique identifier; codesign with infer one from the app bundle itself if this string is not provided.
+`APP_IDENT` is a string optionally used to set the "unique identifier string" in the code signature. Every app must have a unique identifier; `codesign` with infer one from the app bundle itself if this string is not provided.
 
 `CODEREQ` specifies a path to the code requirement source files, which are written in the "Code Signing Requirement Language". There is another XCODE utility called `csreq` that can be used to manipulate these files. 
