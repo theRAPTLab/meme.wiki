@@ -54,3 +54,12 @@ CREATING A DEVELOPER ID THE FIRST TIME
 * Open the utility "Keychain Access" and use menu "Certificate Assistant -> Request a Certificate from a Certificate Authority" to create a "CSR" (Certificate Signing Request) with your name, your email, and the option "save to disk". Leave the CA email field blank.
 * Save the CSR somewhere for safekeeping, then upload the CSR to the web page to request that the Apple Certificate machinery issues you a Certificate Signing thingy.
 * Apple's site will generate the file with a `.cer` ending, which you can save. Double-click it to add it to your macOS keychain (use the 'login' keychain, as this is specific to the user. The 'system' keychain is accessible to all users on the computer, so you don't want that one).
+* To verify you've installed the developer ID for applications, run `security find-identity -p codesigning -v`
+
+---
+DOING THE ACTUAL CODE SIGNING
+
+The [electron-osx-sign](https://mintkit.net/electron-userland/electron-osx-sign/guide/) guide provides some helpful details on the process
+
+The actual code signing process is in [electron-osx-sign/sign.js](https://github.com/electron-userland/electron-osx-sign/blob/v0.4.11/sign.js)
+
