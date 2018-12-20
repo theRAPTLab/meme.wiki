@@ -43,3 +43,14 @@ codesign --sign SIGNER [--identifier APP_IDENTITY] [-r CODEREQ] [-fv] [path ...]
 NOTE: The term "digital signature" and "code signature" seem interchangeable in Apple's documentation. However, a certificate is NOT the same as a signature. A signature contains data that is "sealed" with a certificate, and also includes the public key used to unlock it. The certificate private key is used ONLY to seal the data, and it is retrieved from your Mac's user keychain.
 
 NOTE: The macOS Sandbox subsystem also used the `codesign` to for adding "entitlements" that describe what system resources an application requires. This is to further control what apps are allowed to do without the user knowing about it (?)
+
+---
+
+CREATING A DEVELOPER ID THE FIRST TIME
+
+* Sign-into Apple Development 
+* Choose macOS (defaults to IOS) and click the + button in the upper right. The website will walk you through the process with a series of screens.
+* We're making a developer ID of type 'Application'
+* Open the utility "Keychain Access" and use menu "Certificate Assistant -> Request a Certificate from a Certificate Authority" to create a "CSR" (Certificate Signing Request) with your name, your email, and the option "save to disk". Leave the CA email field blank.
+* Save the CSR somewhere for safekeeping, then upload the CSR to the web page to request that the Apple Certificate machinery issues you a Certificate Signing thingy.
+* Apple's site will generate the file with a `.cer` ending, which you can save. Double-click it to add it to your macOS keychain (use the 'login' keychain, as this is specific to the user. The 'system' keychain is accessible to all users on the computer, so you don't want that one).
