@@ -57,9 +57,35 @@ CREATING A DEVELOPER ID THE FIRST TIME
 * To verify you've installed the developer ID for applications, run `security find-identity -p codesigning -v`
 
 ---
+
 DOING THE ACTUAL CODE SIGNING
 
-The [electron-osx-sign](https://mintkit.net/electron-userland/electron-osx-sign/guide/) guide provides some helpful details on the process
+* NOTE: The [electron-osx-sign](https://mintkit.net/electron-userland/electron-osx-sign/guide/) guide provides some helpful details on the process.
 
-The actual code signing process is in [electron-osx-sign/sign.js](https://github.com/electron-userland/electron-osx-sign/blob/v0.4.11/sign.js)
+* NOTE: The actual code signing code is in [electron-osx-sign/sign.js](https://github.com/electron-userland/electron-osx-sign/blob/v0.4.11/sign.js). After reviewing it, it doesn't appear to do anything 'dangerous' like include certificates in the build. 
 
+* Since `electron-osx-sign` code seems OK, I installed it instead of using `codesign` directly. 
+
+---
+
+NPM SCRIPT REFERENCE
+
+packaging the app is done through `npm run package`, which runs the following commands:
+```
+rm -fr ./dist ./built
+webpack --mode production --config ./src/config/webpack.dist.config.js --env.HMR_MODE='none'
+cd built
+npm install
+npx electron-packager . meme --out ../dist --overwrite --app-bundle-id com.davidseah.inquirium.meme"
+```
+This creates a folder in `dist` called `meme-darwin-x64` containing `meme.app`
+
+signing the app is done through `npm run appsign`, which runs the following command:
+```
+npx electron-osx-sign ./dist/meme-darwin-x64/meme.app --platform=darwin --type=distribution
+```
+running the app with console output to the mac terminal is done through `npm run apptest`:
+```
+codesign -dvv ./dist/meme-darwin-x64/meme.app        // verify that the app is signed
+./dist/meme-darwin-x64/meme.app/Contents/MacOS/meme  // run app from console
+```
