@@ -51,10 +51,11 @@ const ClassName = require('./classes/class-name');
 /// STATIC DECLARATIONS ///////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 const TYPE_CONSTANT_A = 'A';
-let m_collection = [];
+let m_collection = []; // module-wide declaration, accessible everywhere
 
 /// PRIVATE STATIC METHODS ////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/// this is a module-wide declaration, accessible everywhere
 function m_Method() {
   return 'hello';
 }
@@ -76,8 +77,7 @@ class MyClass {
     this.classPropZ = 'Z'; // declare instance props
   }
 
-  MyClassMethod() {
-    // NOT following lowercase method conventions
+  MyClassMethod() { // note use of PascalCase against common JS conventions
     m_collection.push(this.classPropZ);
   }
 }
