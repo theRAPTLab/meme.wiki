@@ -1,6 +1,11 @@
 The module structure I use for our projects is based on preferences developed over the years to go beyond Javascript's primitive "PascalCase for constructors, camelCase for everything else" conventions that date back to its toylike origins. 
 
-We are using the AirBNB ESLINT rules and enforcing them using Prettier 'format-on-save'. We have relaxed a few ESLINT rules; see the `eslintrc.json` file to see which ones we are overriding. 
+Additionally:
+
+* We are using the AirBNB ESLint rules
+* The AirBNB ESLint are enforced using Prettier, and 'Format On Save' is our internal recommended default. Not all code has been converted; use `// prettier-ignore` selectively as [described here](https://prettier.io/docs/en/ignore.html)
+* We have relaxed a few ESLINT rules; see the `eslintrc.json` file to see which ones we are overriding. 
+* While we allow a generous 120-character soft wrap, comments must fall within an 80-character limit.
 
 ## Capitalization Conventions
 
