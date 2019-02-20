@@ -25,7 +25,7 @@ We have additional conventions for other types of values
 
 Our conventions also use structures that are more similar to **block-style** C# code, eschewing Javascript object-style declaration so it's easier to copy/paste blocks of code without worrying about dangling commas. 
 
-It's also easier to see blocks of code function in our style, particularly when using the **comment typography** guidelines (see below).
+It's also easier to see blocks of code function in our style, particularly when using the **comment typography** guidelines (see below). It's designed to be clear, easy-to-scan, and provide hints about variable scope. Scope in Javascript is historically awful and requires a firm understanding of its peculiarities, but this template provides a good start. 
 
 ## Comment Typography
 This is available as a Visual Studio Code snippet file
@@ -78,8 +78,8 @@ MODULE.propA = 'module property accessed with this or MOD';
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 /// Description of PublicA
 MODULE.PublicA = () => {
-  console.log(this.propA);
   console.log(MODULE.propA);
+  console.log(this.propA); // for advanced Javascript devs
 };
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 /// Description of PublicB
