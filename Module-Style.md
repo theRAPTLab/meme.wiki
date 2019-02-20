@@ -89,7 +89,7 @@ class MyClass {
   }
 }
 //
-MyClass.s_StaticMethod = () => {
+MyClass.StaticMethod = () => {
   /* properties attached to class declaration are class-wide (static) */
   /* and accessible by instances, but can not access instance vars (duh) */
 };
