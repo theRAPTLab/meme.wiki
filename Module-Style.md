@@ -1,0 +1,100 @@
+The module structure I use for our projects is based on preferences developed over the years to go beyond Javascript's primitive "PascalCase for constructors, camelCase for everything else" conventions that date back to its toylike origins. 
+
+We are using the AirBNB ESLINT rules and enforcing them using Prettier 'format-on-save'. We have relaxed a few ESLINT rules; see the `eslintrc.json` file to see which ones we are overriding. 
+
+## Capitalization Conventions
+
+We use capitalization conventions within our own code modules that are more similar to languages like C#. 
+
+* PascalCase for all functions, classes, and methods
+* camelCase for object properties and local variables
+
+## Naming Conventions
+
+We have additional conventions for other types of values
+
+* Imported npm library instances are declared as PascalCase
+* Our own internal LIBRARY objects are declared UPPERCASE and one word (no underscores)
+* CONSTANTS are UPPERCASE_WITH_UNDERSCORES
+* Function parameters are all short lowercase, and they are described in comments inside the function as they are assigned/used.
+* Local declarations inside a function block use camelCase
+* Module-wide static functions and variables use the `m_` prefix, and are cased according to previous rules. Classes are always PascalCase
+* Class filenames are preceded with `class-` and the classname is all lowercase
+
+## Object Property Assignment over Object Declaration Assignment 
+
+Our conventions also use structures that are more similar to **block-style** C# code, eschewing Javascript object-style declaration so it's easier to copy/paste blocks of code without worrying about dangling commas. 
+
+It's also easier to see blocks of code function in our style, particularly when using the **comment typography** guidelines (see below).
+
+## Comment Typography
+This is available as a Visual Studio Code snippet file
+``` js 
+/*///////////////////////////////// ABOUT \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\*\
+
+  Dave.Sri Module Format Template
+
+  <your description here>
+
+\*\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\ * /////////////////////////////////////*/
+
+const DBG = true; // module-wide debug flag
+
+/// LIBRARIES /////////////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+const MyLibrary = require('./mylibrary');
+const NpmPackage = require('npm-package');
+const ClassName = require('./classes/class-name');
+
+/// STATIC DECLARATIONS ///////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+const TYPE_CONSTANT_A = 'A';
+let m_collection = [];
+
+/// PRIVATE STATIC METHODS ////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+function m_Method() {
+  return 'hello';
+}
+
+/** Extended Comment Block ***************************************************\
+
+    For in-line documentation or longer explanations of key classes
+    No need to add/remove comment prefixes for each line. JUST WRITE.
+
+\*****************************************************************************/
+
+/// CLASS DECLARATION /////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+class MyClass {
+  /* for declaring classes */
+}
+
+/// PUBLIC METHODS ////////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+const MODULE = {};
+MODULE.propA = 'module property accessed with this or MOD';
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/// Description of PublicA
+MODULE.PublicA = () => {
+  console.log(this.propA);
+  console.log(MODULE.propA);
+};
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/// Description of PublicB
+MODULE.PublicB = () => {
+  m_collection = [TYPE_CONSTANT_A, 'B', 'C'];
+};
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+/// Description of PublicC
+MODULE.PublicC = () => {
+  if (DBG) console.log(`m_Method says ${m_Method()}`);
+};
+
+/// EXPORTS ///////////////////////////////////////////////////////////////////
+/// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+module.exports = MODULE;
+/* or for classes */
+module.exports = MyClass;
+```
+
