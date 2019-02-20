@@ -65,12 +65,6 @@ function m_Method() {
     For in-line documentation or longer explanations of key classes
     No need to add/remove comment prefixes for each line. JUST WRITE.
 
-    Also, I tend to use:
-      /* comment */ 
-    for meta comments about structure, and
-      // comment
-    for describing what the code is doing
-
 \*****************************************************************************/
 
 /// CLASS DECLARATION /////////////////////////////////////////////////////////
