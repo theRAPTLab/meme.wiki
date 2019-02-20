@@ -77,7 +77,7 @@ class MyClass {
     this.classPropZ = 'Z'; // declare instance props
   }
 
-  MyClassMethod() { // note use of PascalCase against common JS conventions
+  MyClassMethod() { // note use of PascalCase instead of JS convention
     m_collection.push(this.classPropZ);
   }
 }
