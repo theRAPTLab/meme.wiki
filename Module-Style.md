@@ -19,6 +19,7 @@ We have additional conventions for other types of values
 * Function parameters are all short lowercase, and they are described in comments inside the function as they are assigned/used.
 * Local declarations inside a function block use camelCase
 * Module-wide static functions and variables use the `m_` prefix, and are cased according to previous rules. Classes are always PascalCase
+* Class-wide static functions and properties use the `S_` prefix, and are cased according to previous rules (e.g. MyClass.S_property or MyClass.S_MyStaticMethod)
 * Class filenames are preceded with `class-` and the classname is all lowercase
 
 ## Object Property Assignment over Object Declaration Assignment 
@@ -67,9 +68,22 @@ function m_Method() {
 /// CLASS DECLARATION /////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 class MyClass {
-  /* for declaring classes */
+  /* for declaring classes, one per file */
   /* remove if you're making a module (see below) */
+
+  constructor() {
+    this.classPropZ = 'Z'; // declare instance props
+  }
+
+  MyClassMethod() {
+    // NOT following lowercase method conventions
+    m_collection.push(this.classPropZ);
+  }
 }
+MyClass.S_StaticMethod = () => {
+  /* properties attached to class declaration are class-wide (static) */
+  /* and accessible by instances, but can not access instance vars (duh) */
+};
 
 /// PUBLIC METHODS ////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -79,7 +93,7 @@ MODULE.propA = 'module property accessed with this or MOD';
 /// Description of PublicA
 MODULE.PublicA = () => {
   console.log(MODULE.propA);
-  console.log(this.propA); // for advanced Javascript devs
+  console.log(this.propA); // for advanced javascript devs
 };
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 /// Description of PublicB
@@ -95,7 +109,7 @@ MODULE.PublicC = () => {
 /// EXPORTS ///////////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 module.exports = MODULE;
-/* or use this if you're declaring a class */
+/* or for classes */
 module.exports = MyClass;
 ```
 
