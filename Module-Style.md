@@ -6,6 +6,7 @@ Additionally:
 * The AirBNB ESLint are enforced using Prettier, and 'Format On Save' is our internal recommended default. For code that shouldn't be touched, use `// prettier-ignore` selectively as [described here](https://prettier.io/docs/en/ignore.html) and/or disable ESLint entirely with `/* eslint-disable */`. You can also modify/create the `.prettierignore` file to tell Prettier what files to exclude.
 * We have relaxed a few ESLINT rules; see the `eslintrc.json` file to see which ones we are overriding. 
 * While we allow a generous 120-character soft wrap, comments must fall within an 80-character limit.
+* We are using EditorConfig to set "tabs as spaces, 2-space tab size, LF line endings" formatting standards.
 
 ## Capitalization Conventions
 
