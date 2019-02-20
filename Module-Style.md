@@ -68,6 +68,7 @@ function m_Method() {
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 class MyClass {
   /* for declaring classes */
+  /* remove if you're making a module (see below) */
 }
 
 /// PUBLIC METHODS ////////////////////////////////////////////////////////////
@@ -94,7 +95,7 @@ MODULE.PublicC = () => {
 /// EXPORTS ///////////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 module.exports = MODULE;
-/* or for classes */
+/* or use this if you're declaring a class */
 module.exports = MyClass;
 ```
 
