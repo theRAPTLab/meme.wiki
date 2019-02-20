@@ -1,4 +1,4 @@
-The module structure I use for our projects is based on preferences developed over the years to go beyond Javascript's primitive "PascalCase for constructors, camelCase for everything else" conventions that date back to its toylike origins. 
+The module structure I use for our projects is based on preferences developed over the years to go beyond Javascript's primitive "PascalCase for constructors, camelCase for everything else" conventions that stem from its toy-like origin. 
 
 Additionally:
 
