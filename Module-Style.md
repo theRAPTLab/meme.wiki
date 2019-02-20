@@ -74,11 +74,11 @@ class MyClass {
   /* remove if you're making a module (see below) */
 
   constructor() {
-    this.classPropZ = 'Z'; // declare instance props
+    this.propertyZ = 'Z'; // declare instance props
   }
 
   MyClassMethod() { // note use of PascalCase instead of JS convention
-    m_collection.push(this.classPropZ);
+    m_collection.push(this.propertyZ);
   }
 }
 MyClass.s_StaticMethod = () => {
