@@ -19,7 +19,8 @@ We have additional conventions for other types of values
 * Function parameters are all short lowercase, and they are described in comments inside the function as they are assigned/used.
 * Local declarations inside a function block use camelCase
 * Module-wide static functions and variables use the `m_` prefix, and are cased according to previous rules. Classes are always PascalCase
-* Class-wide static functions and properties use the `S_` prefix, and are cased according to previous rules (e.g. MyClass.S_property or MyClass.S_MyStaticMethod)
+* Class-wide static functions and properties use the `s_` prefix, and are cased according to previous rules (e.g. MyClass.S_property or MyClass.S_MyStaticMethod)
+* Nested function declarations ("function-in-a-function") use either the `f_` or `u_` (for "utility") prefix. 
 * Class filenames are preceded with `class-` and the classname is all lowercase
 
 ## Object Property Assignment over Object Declaration Assignment 
@@ -80,7 +81,7 @@ class MyClass {
     m_collection.push(this.classPropZ);
   }
 }
-MyClass.S_StaticMethod = () => {
+MyClass.s_StaticMethod = () => {
   /* properties attached to class declaration are class-wide (static) */
   /* and accessible by instances, but can not access instance vars (duh) */
 };
