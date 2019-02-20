@@ -96,11 +96,13 @@ class MyClass {
     m_collection.push(this.propertyZ);
   }
 }
-//
+// static declarations
 MyClass.StaticMethod = () => {
   /* properties attached to class declaration are class-wide (static) */
   /* and accessible by instances, but can not access instance vars (duh) */
 };
+MyClass.STATIC_CONSTANT = 'foo';
+MyClass.staticProperty = 'bar';
 
 /// PUBLIC METHODS ////////////////////////////////////////////////////////////
 /// - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
