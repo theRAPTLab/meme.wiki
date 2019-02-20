@@ -20,7 +20,7 @@ We have additional conventions for other types of values
 * Local declarations inside a function block use camelCase
 * Module-wide static functions and variables use the `m_` prefix, and are cased according to previous rules. Classes are always PascalCase
 * We simulate "class-wide static functions and properties" by attaching to the class declaration, which is similar to C++ style languages. They are cased according to previous rules (e.g. MyClass.property or MyClass.MyStaticMethod). 
-* Nested function declarations ("function-in-a-function") use either the `f_` or `u_` (for "utility") prefix. 
+* Nested function declarations ("function-in-a-function") use the `u_` (for "utility") prefix. 
 * Class filenames are preceded with `class-` and the classname is all lowercase
 
 ## Favor Object Property Assignment over Object Declaration 
