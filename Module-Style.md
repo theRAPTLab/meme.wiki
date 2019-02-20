@@ -23,7 +23,7 @@ We have additional conventions for other types of values
 * Nested function declarations ("function-in-a-function") use either the `f_` or `u_` (for "utility") prefix. 
 * Class filenames are preceded with `class-` and the classname is all lowercase
 
-## Object Property Assignment over Object Declaration Assignment 
+## Favor Object Property Assignment over Object Declaration 
 
 Our conventions also use structures that are more similar to **block-style** C# code, eschewing Javascript object-style declaration so it's easier to copy/paste blocks of code without worrying about dangling commas. 
 
