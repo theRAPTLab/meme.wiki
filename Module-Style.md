@@ -7,16 +7,16 @@ Additionally:
 * While we allow a generous 120-character soft wrap, comments must fall within an 80-character limit.
 * We are using EditorConfig to set "tabs as spaces, 2-space tab size, LF line endings" formatting standards.
 
-## Capitalization Conventions
+## General Capitalization Rules
 
 We use capitalization conventions within our own code modules that are more similar to languages like C#. 
 
 * PascalCase for all functions, classes, and methods
 * camelCase for object properties and local variables
 
-## Naming Conventions
+## Other Symbol Naming Conventions
 
-We have additional conventions for other types of values
+We have additional suggested conventions for other types of symbols in our Javascript code to help keep different scopes and purposes straight that otherwise would be lost.
 
 * Imported npm library instances are declared as PascalCase
 * Our own internal LIBRARY objects are declared UPPERCASE and one word (no underscores)
@@ -29,7 +29,16 @@ We have additional conventions for other types of values
 * Class filenames are preceded with `class-` and the classname is PascalCase
 * React component filenames are also are PascalCase, but without the prefix
 
-## Favor Object Property Assignment over Object Declaration 
+## For Clarity, aspire to use unambiguous and consistent naming systems
+
+When choosing names, be short but also:
+
+* Use words or phrases that can't be confused for a noun when it is a verb and vice versa
+* Use appropriate and consistent tense
+* For functions, reflect the type of action being performed, and indicate its return type
+* Avoid passing long lists of parameters to functions (more than 3). Use an options object and name the properties descriptively. 
+
+## For Clarity, favor Object Property Assignment over Object Declaration 
 
 Our conventions also use structures that are more similar to **block-style** C# code, eschewing Javascript object-style declaration so it's easier to copy/paste blocks of code without worrying about dangling commas. 
 
