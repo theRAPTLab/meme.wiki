@@ -3,7 +3,7 @@ The module structure I use for our projects is based on preferences developed ov
 Additionally:
 
 * We are using the AirBNB ESLint rules, but have relaxed/overridden some; see our bundled `eslintrc.json` file. 
-* The AirBNB ESLint are enforced using Prettier, and 'Format On Save' is our internal recommended default. For code that shouldn't be touched, use `// prettier-ignore` selectively as [described here](https://prettier.io/docs/en/ignore.html) and/or disable ESLint entirely with `/* eslint-disable */`. You can also modify/create the `.prettierignore` file to tell Prettier what files to exclude.
+* The AirBNB ESLint are enforced using Prettier, and 'Format On Save' is our internal recommended default. For code that shouldn't be touched, use `// prettier-ignore` selectively as [described here](https://prettier.io/docs/en/ignore.html) and/or disable ESLint entirely with `/* eslint-disable */` at the top of the file. You can also modify/create the `.prettierignore` file to tell Prettier what files to exclude.
 * While we allow a generous 120-character soft wrap, comments must fall within an 80-character limit.
 * We are using EditorConfig to set "tabs as spaces, 2-space tab size, LF line endings" formatting standards.
 
