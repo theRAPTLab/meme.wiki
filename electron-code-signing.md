@@ -49,12 +49,21 @@ NOTE: The macOS Sandbox subsystem also used the `codesign` to for adding "entitl
 CREATING A DEVELOPER ID THE FIRST TIME
 
 * Sign-into Apple Development 
-* Choose macOS (defaults to IOS) and click the + button in the upper right. The website will walk you through the process with a series of screens.
+* From the top-left dropdown, choose macOS (it defaults to iOS/watchOS) and click the + button in the upper right. The website will walk you through the process with a series of screens.
 * We're making a developer ID of type 'Application'
 * Open the utility "Keychain Access" and use menu "Certificate Assistant -> Request a Certificate from a Certificate Authority" to create a "CSR" (Certificate Signing Request) with your name, your email, and the option "save to disk". Leave the CA email field blank.
 * Save the CSR somewhere for safekeeping, then upload the CSR to the web page to request that the Apple Certificate machinery issues you a Certificate Signing thingy.
 * Apple's site will generate the file with a `.cer` ending, which you can save. Double-click it to add it to your macOS keychain (use the 'login' keychain, as this is specific to the user. The 'system' keychain is accessible to all users on the computer, so you don't want that one).
 * To verify you've installed the developer ID for applications, run `security find-identity -p codesigning -v`
+
+RETRIEVING AN EXISTING DEVELOPER ID
+
+* Sign-into Apple Development
+* From the top-left dropdown, Choose macOS (it defaults to iOS/watchOS)
+* From the 'Certificates' menu on the left, choose 'Production'
+* Download the appropriate Developer ID (a `*.cer` file). These can be used to sign *any* macOS apps for production distribution, so **treat these as secret**
+* Double-click the downloaded `.cer` file and install it into the 'login' keychain.
+* Verify it's installed by running `security find-identity -p codesigning -v` from the Terminal
 
 ---
 
