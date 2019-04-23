@@ -57,6 +57,7 @@ CREATING A DEVELOPER ID THE FIRST TIME
 * To verify you've installed the developer ID for applications, run `security find-identity -p codesigning -v`
 
 RETRIEVING AN EXISTING DEVELOPER ID
+*NOTE: the developer id certs may be tied to a specific machine/user ID via the certificate chain, so they are not shareable*
 
 * Sign-into Apple Development
 * From the top-left dropdown, Choose macOS (it defaults to iOS/watchOS)
