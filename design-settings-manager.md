@@ -42,8 +42,9 @@ API
 RESERVED NAMESPACES
 
 * defined on server and communicated to client
-* #server - values stored on the server, read-only
-* #network - values
+* use PascalCase always; server is allowed to do this to create things ahead of time
+* Server - values stored on the server, read-only
+* Network - values
 
 METHODS
 ```js
