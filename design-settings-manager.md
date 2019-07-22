@@ -48,13 +48,13 @@ RESERVED NAMESPACES
 METHODS
 ```js
 // reading norm settings
-const setting = CENTRAL.GetVal( '#key' ); // return the setting value
-const setting = CENTRAL.GetVal( 'namespace#key' ); // return the named setting for namespace
+const setting = CENTRAL.GetVal( 'key' ); // return the setting value
+const setting = CENTRAL.GetVal( 'namespace.key' ); // return the named setting for namespace
 // creating dynamic settings / state
-CENTRAL.CreateBinding( '#key', { options } ); // define setting object
-const bref = CENTRAL.GetBinding( '#key' ); // return named setting object for module
-CENTRAL.CreateBinding( 'namespace#key', { options } ); // define named setting value
-const bref = CENTRAL.GetBinding( 'namespace#key' ); // return the named setting object for module
+CENTRAL.CreateBinding( 'key', { options } ); // define setting object
+const bref = CENTRAL.GetBinding( 'key' ); // return named setting object for module
+CENTRAL.CreateBinding( 'namespace.key', { options } ); // define named setting value
+const bref = CENTRAL.GetBinding( 'namespace.key' ); // return the named setting object for module
 // subscribing to setting / state changes
 bref.OnValueUpdated(func); // subscribe to changes
 // reading bound values
@@ -73,10 +73,10 @@ bref.OnMetaUpdated(funct); subscribe to Meta changes
 EXAMPLE
 ```js
 // owner of the value defines it. multiple defs will throw an error
-const titleList = CENTRAL.CreateBinding('namespace#titlelist'); // all lowercase
+const titleList = CENTRAL.CreateBinding('mycontrol.titlelist'); // all lowercase
 
 // users of the value retrieve the object
-const boundList = CENTRAL.GetBinding( 'namespace#key' );
+const boundList = CENTRAL.GetBinding( 'mycontrol.titlelist' );
 
 // subscribe to changes
 boundList.OnValueUpdated((arr)=>{
