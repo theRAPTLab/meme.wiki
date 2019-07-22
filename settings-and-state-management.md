@@ -2,25 +2,25 @@ UR-CENTRAL manages common settings across all modules, their derived data, chang
 
 DESIGN GOALS
 
-* settings are organized by system name or module or concept
-* module names are defined
-* to be importable by all modules, no shared dependencies
-* short syntax so encouraged to use it
-* syntax evokes important programming and system concepts
-* easy to find occurences using search
-* can be used to manage several types of state and control data
-* easy to inspect data from console or read/write from database
+* [X] settings can be organized by system name or module or concept on-the-fly
+* [X] module names are definable
+* [X] to be importable by all modules, no shared dependencies
+* [X] short syntax so encouraged to use it
+* [X] syntax evokes important programming and system concepts
+* [X] easy to find occurences using search
+* [X] can be used to manage several types of state and control data
+* [X] easy to inspect data from console or read/write from database
 
 KIND OF VALUES REPRESENTED
 
-* STATIC VALUES defined on startup, not changing or mutable
-* DEFAULT VALUES that can be overridden
-* DERIVED VALUES that are computed as a result of a change in another value
-* STATE VALUES that can be inspected to see if it's changed since last check
-* VALUE EVENTS that fire an event to subscribers
-* SETTABLE VALUES that update on a queue using a timer interval
-* NETWORK VALUES that are shared across the entire network
-* SERVER VALUES that are accessible from the server
+* [ ] STATIC VALUES defined on startup, not changing or mutable
+* [ ] DEFAULT VALUES that can be overridden
+* [ ] DERIVED VALUES that are computed as a result of a change in another value
+* [ ] STATE VALUES that can be inspected to see if it's changed since last check
+* [X] VALUE EVENTS that fire an event to subscribers
+* [ ] SETTABLE VALUES that update on a queue using a timer interval
+* [X] NETWORK VALUES that are shared across the entire network
+* [X] SERVER VALUES that are accessible and source from server
 
 FLOW
 ```
