@@ -1,4 +1,4 @@
-UR-CENTRAL manages common settings across all modules, their derived data, changes to network data, in one place.
+**UR-CENTRAL** manages common settings across all modules, their derived data, changes to network data, in one place.
 
 DESIGN GOALS
 
