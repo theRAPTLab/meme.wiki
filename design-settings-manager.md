@@ -32,17 +32,14 @@ constant            default -> user read
 [user] setting      novalue -> user write -> user read
 ```
 
-API
+NAMESPACES
 
-* namespaces and keys are always lowercase
-* request by value or by reference
-* namespaces begin with # character
+* namespaces must be created by a single module that 'owns' it
 * reserved namespaces exist and can not be defined
-
-RESERVED NAMESPACES
-
-* defined on server and communicated to client
-* use PascalCase always; server is allowed to do this to create things ahead of time
+* namespaces use object dot notation
+* reserved namespaces defined on server for use by clients
+* client namespaces and keys are always lowercase (enforced by UR)
+* reserved namespaces use PascalCase always
 * Server - values stored on the server, read-only
 * Network - values
 
