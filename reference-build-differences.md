@@ -20,7 +20,13 @@ We use Webpack to provide the different server configurations. Each runtime is l
 * `URSERVER.InitializeNetwork();`
 * `URSERVER.StartNetwork();`
 
-Since `webpack-dev-server` is implementing the webserver, we need to find a way to hook into it with our own custom 
+Since `webpack-dev-server` is implementing the webserver, we need to find a way to hook into it with our own custom listeners.
+
+There are two solutions that I see (from [this post](https://stackoverflow.com/questions/35233291/running-a-node-express-server-using-webpack-dev-server/41726825)):
+* Launch both webpack-dev-server on port 3000 and another server on port 3001. Change webpack config `devServer.proxy = { '^/api/*': { target: 'http://localhost:3001/api/', secure: false } }`
+* Use webpack-dev-middleware, webpack-hot-dev, and webpack manually, as we already do in the other modes.
+
+The second one seems easier.
 
 ## electron mode
 
