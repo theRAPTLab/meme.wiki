@@ -1,4 +1,10 @@
-MEME has three different runtime configurations, each which require a different server host.
+A big convenience feature for MEME is to provide a self-contained "double-click to run" app that deploys the MEME webapp. 
+
+There are two sets of webpack files: 
+* one for the electron app (loaded into the electron main window)
+* one for the webapp being (served to connecting browsers)
+
+There are three different runtime configurations, each which require a different server host to serve the webapp. 
 
 * `dev` - For working on the core web application within the node environment. `webpack-dev-server` is used 
 * `electron` - For testing the core web application within the electron environment
@@ -14,6 +20,8 @@ We use Webpack to provide the different server configurations. Each runtime is l
 * `URSERVER.InitializeNetwork();`
 * `URSERVER.StartNetwork();`
 
+Since `webpack-dev-server` is implementing the webserver, we need to find a way to hook into it with our own custom 
+
 ## electron mode
 
 * runs `webpack.js` directly from `node_modules`, passing `--mode development` and `env HMR_MODE='electron'` with `webpack.console.config.js` which creates a bundle and copies all files to the `./built` directory.
@@ -27,6 +35,8 @@ We use Webpack to provide the different server configurations. Each runtime is l
 * * **app.listen()** on port 3000 for web connections
 * `console-main.js` also runs `URSERVER.InitializeNetwork()` and `StartNetwork()`. 
 
+To add our webservice, we can hook into the `app` instance.
+
 ## app mode
 
 same as electron mode. all server functions are handled through `console-wds`. 
@@ -34,3 +44,4 @@ same as electron mode. all server functions are handled through `console-wds`.
 * skips the compilation on-the-fly through the webpack and the middleware tools, and uses the pre-built files packaged into the binary itself.
 * * **app.listen()** on port 3000 for web connections
 
+To add our webservice, we can hook into the `app` instance.
