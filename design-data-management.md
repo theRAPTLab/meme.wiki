@@ -37,6 +37,16 @@ UR.DBQuery('add',{
 
 WARNING! While these methods all return the changed objects asynchronously, you should *NOT* force a database update in your optional `then()` handler. Let the DATA module do it for you, or handle it through the appropriate DBSYNC handler that eventually fires a DATA_UPDATED or BuildModel() followed by DATA_UPDATE. You can, however change **viewmodel** properties as a result of a data update that might affect the view (e.g. selected items).
 
+Currently there is no handler for the DB updates that synch data, but this is coming next. The stub code is in `data.js`, which implements the 'NET:SYSTEM_DBSYNC' message handler for:
+
+* sync **add** - calls `MIR.SyncAddedData(collections)`
+* sync **update** - calls `MIR.SyncUpdatedData(collections)`
+* sync **remove** - calls `MIR.SyncRemovedData(collections)`
+
+The **collections** parameters is a validated data object that contains **colKey** and **docs** properties.
+* `colKey` is the collection that was updated, which can be used to update the local data structure
+* `docs` is *ALWAYS* an array of change values, corresponding to the format used to write using `UR.DBQuery()`. The array may contain only a single value, or possibly be empty, but it is always a valid array.
+
 
 # 2019-07-16 Classroom Admin DB Integration
 
