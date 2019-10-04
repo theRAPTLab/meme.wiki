@@ -1,3 +1,27 @@
+# 2019-10-04 Client-Server DB Integration
+
+The database is implemented using lokijs as a set of individual collections via the DATA module. Another module  DATAMAP is used to validate the data objects that are sent to the server to update these collections. Hence, to add a new collection, you just need to update the DATAMAP.DBKEYS collection, and the server/client code will automatically know about them.
+
+* **Data is written through `UR.DBQuery(cmd,data)`**. The `cmd` parameter is either 'add','remove',or 'update', and `data` is an object that is formatted appropriately. DATAMAP maintains the list of associated messages in its DBCMDS structure, mapping the short command name with the longer URSYS message name. For example 'add' invokes a NetCall to 'NET:SRV_DBADD'), which is the main add handler.
+
+* **Data is not read directly.** Instead, browser applications rely on the DATA module receiving 'NET:SYSTEM_DBSYNC' to synchronize changes to the underlying data structure. This mirrors how the React interface and SVG plotting modules work; in general, our dataflow model is to be responsive to change, not force change and hope that there are no race conditions. Subscribing to 'DATA_UPDATED' should be sufficient for receiving change notifications.
+
+Each of the commands accept a different data input, and return the changed data.
+
+## UR.DBQuery() Commands
+
+* Use `UR.DBQuery('add',data).then(results=>{})` to add data, optionally received objects with added ids. 
+* Use `UR.DBQuery('update',data).then(results=>{})` to update data by id, optionally received changed data as confirmation.
+* Use `UR.DBQuery('remove',data).then(results=>{})` to remove data by id, optionally receiving the deleted objects
+
+The format of `data` are "collection keys" corresponding to DATAMAP.DBKEYS. Each key contains *EITHER* a value *OR* an array of values. The type of value depends on the command:
+
+* 'add' - values are **objects** *WITHOUT* an `id` property. The returned objects will have assigned ids if they are needed at the time of creation as they are inserted into the designated collection. 
+* 'update' - values are **objects** *WITH* an `id` property that are used to update specific document objects in the designated collection.
+* 'remove' - values are **integer** ids, which are used to delete the matching ids in the designated collection.
+
+Note that while these methods all return the changed objects asynchronously, you should *NOT* force a database update in your optional `then()` handler. Let the DATA module do it for you, or handle it through the appropriate DBSYNC handler that eventually fires a DATA_UPDATED or BuildModel() followed by DATA_UPDATE. You can, however change **viewmodel** properties as a result of a data update that might affect the view (e.g. selected items).
+
 # 2019-07-16 Classroom Admin DB Integration
 
   ISSUES	1. adm-data.Load()
