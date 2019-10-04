@@ -18,7 +18,21 @@ The format of `data` are "collection keys" corresponding to DATAMAP.DBKEYS. Each
 * 'update' - values are **objects** *WITH* an `id` property that are used to update specific document objects in the designated collection.
 * 'remove' - values are **integer** ids, which are used to delete the matching ids in the designated collection.
 
-Note that while these methods all return the changed objects asynchronously, you should *NOT* force a database update in your optional `then()` handler. Let the DATA module do it for you, or handle it through the appropriate DBSYNC handler that eventually fires a DATA_UPDATED or BuildModel() followed by DATA_UPDATE. You can, however change **viewmodel** properties as a result of a data update that might affect the view (e.g. selected items).
+If you pass a single value to a collection defined in the `data` parameter, `UR.DBQuery` will return a single value. If you pass an array of values, you will receive an array. This corresponds to the way that LokiJS handles database commands for consistency.
+
+EXAMPLE:
+```js
+// add a value to the teachers collection
+UR.DBQuery('add',{
+  teachers: { name: 'Mrs. Smith' }
+}).then(rdata=>{
+  const teacherId = rdata.id; // added by db
+  const name = rdata.name;
+});
+```
+
+WARNING! While these methods all return the changed objects asynchronously, you should *NOT* force a database update in your optional `then()` handler. Let the DATA module do it for you, or handle it through the appropriate DBSYNC handler that eventually fires a DATA_UPDATED or BuildModel() followed by DATA_UPDATE. You can, however change **viewmodel** properties as a result of a data update that might affect the view (e.g. selected items).
+
 
 # 2019-07-16 Classroom Admin DB Integration
 
