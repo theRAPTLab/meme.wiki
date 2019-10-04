@@ -4,7 +4,7 @@ The database is implemented using lokijs as a set of individual collections via 
 
 * **Data is written through `UR.DBQuery(cmd,data)`**. The `cmd` parameter is either 'add','remove',or 'update', and `data` is an object that is formatted appropriately. DATAMAP maintains the list of associated messages in its DBCMDS structure, mapping the short command name with the longer URSYS message name. For example 'add' invokes a NetCall to 'NET:SRV_DBADD'), which is the main add handler.
 
-* **Data is not read directly.** Instead, browser applications rely on the DATA module receiving 'NET:SYSTEM_DBSYNC' to synchronize changes to the underlying data structure. This mirrors how the React interface and SVG plotting modules work; in general, our dataflow model is to be responsive to change, not force change and hope that there are no race conditions. Subscribing to 'DATA_UPDATED' should be sufficient for receiving change notifications.
+* **Data is not read directly.** Instead, browser applications rely on the DATA module receiving 'NET:SYSTEM_DBSYNC' to synchronize changes to the underlying data structure. This mirrors how the React interface and SVG plotting modules work; in general, our dataflow model is to be responsive to change, instead of forcing change with fragile conditional logic. Subscribing to 'DATA_UPDATED' should be sufficient for receiving change notifications.
 
 Each of the commands accept a different data input, and return the changed data.
 
