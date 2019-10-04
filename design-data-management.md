@@ -8,8 +8,6 @@ The database is implemented using lokijs as a set of individual collections via 
 
 Each of the commands accept a different data input, and return the changed data.
 
-## UR.DBQuery() Commands
-
 * Use `UR.DBQuery('add',data).then(results=>{})` to add data, optionally received objects with added ids. 
 * Use `UR.DBQuery('update',data).then(results=>{})` to update data by id, optionally received changed data as confirmation.
 * Use `UR.DBQuery('remove',data).then(results=>{})` to remove data by id, optionally receiving the deleted objects
