@@ -18,7 +18,7 @@ The format of `data` are "collection keys" corresponding to DATAMAP.DBKEYS. Each
 * 'update' - values are **objects** *WITH* an `id` property that are used to update specific document objects in the designated collection.
 * 'remove' - values are **integer** ids, which are used to delete the matching ids in the designated collection.
 
-If you pass a single value to a collection defined in the `data` parameter, `UR.DBQuery` will return a single value. If you pass an array of values, you will receive an array. This corresponds to the way that LokiJS handles database commands for consistency.
+If you pass a single value to a collection defined in the `data` parameter, `UR.DBQuery` will return a single value. If you pass an array of values, you will receive an array. This is how LokiJS collection methods work; I've mirrored the behavior for consistency. 
 
 EXAMPLE:
 ```js
