@@ -2,6 +2,8 @@
 
 The database is implemented using lokijs as a set of individual collections via the DATA module. Another module  DATAMAP is used to validate the data objects that are sent to the server to update these collections. Hence, to add a new collection, you just need to update the DATAMAP.DBKEYS collection, and the server/client code will automatically know about them.
 
+WRITING TO THE DATABASE
+
 * **Data is written through `UR.DBQuery(cmd,data)`**. The `cmd` parameter is either 'add','remove',or 'update', and `data` is an object that is formatted appropriately. DATAMAP maintains the list of associated messages in its DBCMDS structure, mapping the short command name with the longer URSYS message name. For example 'add' invokes a NetCall to 'NET:SRV_DBADD'), which is the main add handler.
 
 * **Data is not read directly.** Instead, browser applications rely on the DATA module receiving 'NET:SYSTEM_DBSYNC' to synchronize changes to the underlying data structure. This mirrors how the React interface and SVG plotting modules work; in general, our dataflow model is to be responsive to change, instead of forcing change with fragile conditional logic. Subscribing to 'DATA_UPDATED' should be sufficient for receiving change notifications.
@@ -37,14 +39,17 @@ UR.DBQuery('add',{
 
 WARNING! While these methods all return the changed objects asynchronously, you should *NOT* force a database update in your optional `then()` handler. Let the DATA module do it for you, or handle it through the appropriate DBSYNC handler that eventually fires a DATA_UPDATED or BuildModel() followed by DATA_UPDATE. You can, however change **viewmodel** properties as a result of a data update that might affect the view (e.g. selected items).
 
+HANDLING DBSYNC
+
 Currently there is no handler for the DB updates that synch data, but this is coming next. The stub code is in `data.js`, which implements the 'NET:SYSTEM_DBSYNC' message handler for:
 
 * sync **add** - calls `MIR.SyncAddedData(collections)`
 * sync **update** - calls `MIR.SyncUpdatedData(collections)`
 * sync **remove** - calls `MIR.SyncRemovedData(collections)`
 
-The **collections** parameters is a validated data object that contains **colKey** and **docs** properties.
-* `colKey` is the collection that was updated, which can be used to update the local data structure
+The **collections** parameter is an **array of collection objects** provided through `DATAMAP.ExtractCollections()`. Each element of the collections array is an object with **colKey** and **docs** properties:
+
+* `colKey` is the collection that was updated, which can be used to update the local data structure. It matches a value defined in DATAMAP.DBKEYS.
 * `docs` is *ALWAYS* an array of change values, corresponding to the format used to write using `UR.DBQuery()`. The array may contain only a single value, or possibly be empty, but it is always a valid array.
 
 
