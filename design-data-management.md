@@ -30,6 +30,8 @@ UR.DBQuery('add',{
   const teacherId = rdata.id; // added by db
   const name = rdata.name;
 });
+
+// for more examples, look at the DATA module's window.ur test methods
 ```
 
 WARNING! While these methods all return the changed objects asynchronously, you should *NOT* force a database update in your optional `then()` handler. Let the DATA module do it for you, or handle it through the appropriate DBSYNC handler that eventually fires a DATA_UPDATED or BuildModel() followed by DATA_UPDATE. You can, however change **viewmodel** properties as a result of a data update that might affect the view (e.g. selected items).
