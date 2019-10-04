@@ -8,9 +8,9 @@ The database is implemented using lokijs as a set of individual collections via 
 
 Each of the commands accept a different data input, and return the changed data.
 
-* Use `UR.DBQuery('add',data).then(results=>{})` to add data, optionally received objects with added ids. 
-* Use `UR.DBQuery('update',data).then(results=>{})` to update data by id, optionally received changed data as confirmation.
-* Use `UR.DBQuery('remove',data).then(results=>{})` to remove data by id, optionally receiving the deleted objects
+* Use `UR.DBQuery('add',data).then(results=>{})` to add data, optionally receive objects with added ids. 
+* Use `UR.DBQuery('update',data).then(results=>{})` to update data by id, optionally receive changed data as confirmation.
+* Use `UR.DBQuery('remove',data).then(results=>{})` to remove data by id, optionally receive the deleted objects
 
 The format of `data` are "collection keys" corresponding to DATAMAP.DBKEYS. Each key contains *EITHER* a value *OR* an array of values. The type of value depends on the command:
 
