@@ -49,7 +49,7 @@ Currently there is no handler for the DB updates that synch data, but this is co
 
 The **collections** parameter is an **array of collection objects** provided through `DATAMAP.ExtractCollections()`. Each element of the collections array is an object with **colKey** and **docs** properties:
 
-* `colKey` is the collection that was updated, which can be used to update the local data structure. It matches a value defined in DATAMAP.DBKEYS.
+* `colKey` is the collection name that was updated, which can be used as a key to update the local data structure and trigger conditional logic. It is a string that matches a value defined in DATAMAP.DBKEYS.
 * `docs` is *ALWAYS* an array of change values, corresponding to the format used to write using `UR.DBQuery()`. The array may contain only a single value, or possibly be empty, but it is always a valid array.
 
 
