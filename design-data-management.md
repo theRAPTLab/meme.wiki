@@ -23,6 +23,7 @@ If you pass a single value to a collection defined in the `data` parameter, `UR.
 EXAMPLE:
 ```js
 // add a value to the teachers collection
+// receives rdata back from server
 UR.DBQuery('add',{
   teachers: { name: 'Mrs. Smith' }
 }).then(rdata=>{
