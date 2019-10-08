@@ -110,7 +110,7 @@ In order to codesign an application that is not going to be delivered in the App
 
 Only the account holder of the apple developer program can create a new "Developer ID Application" certificate.
 
-Inquirium has a master Apple Developer account (username `inquirium`, email `dev@inquirium.net`).  Eric is the account holder.
+Inquirium has a master Apple Developer account (username `xxxxx`, email `xxxx`).  Eric is the account holder.
 
 Eric has already created two "Developer ID Application" certificates, so we don't need to create any new ones.  To set up your machine, you need to ask Eric to export the certificate for you so that you can install it locally.
 
