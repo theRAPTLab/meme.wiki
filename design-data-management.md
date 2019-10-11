@@ -61,6 +61,10 @@ syncdata.forEach(item=>{
 #### VALUE FORMAT EXAMPLES
 ```
 DBQUERY SEND
+
+    Use DATAMAP.ExtractQueryData(data) on the server to extract
+    params. Returns array of objects { colkey, subkey, value }
+
     cmd    colkey  subkey    value
     ------ ------- --------- ----------------------------------
     add    pmcData:          {     ...props }
@@ -71,11 +75,12 @@ DBQUERY SEND
     update pmcData.entities: { id, entities: { id, ...props } }
     remove pmcData.entities: { id, entities: { id           } }
 
-TIP: Use DATAMAP.ExtractQueryData() on the server to extract elements
-for DB operations.
-
 
 DBSYNC RECEIVE
+
+    Use DATAMAP.ExtractSyncData(data) to parse incoming sync data.
+    Returns array of objects { colkey, subkey, value }
+
     cmd    colkey  subkey    value
     ------ ------- --------- ----------------------------------
     add    pmcData:          [ { ...props } ... ]
@@ -86,7 +91,6 @@ DBSYNC RECEIVE
     update pmcData.entities: [ { ...props } ... }
     remove pmcData.entities: [ { ...props } ... }
 
-TIP: Use DATAMAP.ExtractSyncData() to parse incoming sync data
 ```
 
 
