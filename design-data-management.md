@@ -65,15 +65,15 @@ DBQUERY SEND
     Use DATAMAP.ExtractQueryData(data) on the server to extract
     params. Returns array of objects { colkey, subkey, value }
 
-    cmd    colkey  subkey    value
-    ------ ------- --------- ----------------------------------
-    add    pmcData:          {     ...props }
-    update pmcData:          { id, ...props }
-    remove pmcData:          { id           }
+    data.cmd  colkey  subkey    value
+    --------- ------- --------- ----------------------------------
+    add       pmcData:          {     ...props }
+    update    pmcData:          { id, ...props }
+    remove    pmcData:          { id           }
 
-    add    pmcData.entities: { id, entities: {     ...props } }
-    update pmcData.entities: { id, entities: { id, ...props } }
-    remove pmcData.entities: { id, entities: { id           } }
+    add       pmcData.entities: { id, entities: {     ...props } }
+    update    pmcData.entities: { id, entities: { id, ...props } }
+    remove    pmcData.entities: { id, entities: { id           } }
 
 
 DBSYNC RECEIVE
@@ -81,15 +81,15 @@ DBSYNC RECEIVE
     Use DATAMAP.ExtractSyncData(data) to parse incoming sync data.
     Returns array of objects { colkey, subkey, value }
 
-    cmd    colkey  subkey    value
-    ------ ------- --------- ----------------------------------
-    add    pmcData:          [ { ...props } ... ]
-    update pmcData:          [ { ...props } ... ]
-    remove pmcData:          [ { ...props } ... ]
+    data.cmd  colkey  subkey    value
+    --------- ------- --------- ----------------------------------
+    add       pmcData:          [ { ...props } ... ]
+    update    pmcData:          [ { ...props } ... ]
+    remove    pmcData:          [ { ...props } ... ]
 
-    add    pmcData.entities: [ { ...props } ... }
-    update pmcData.entities: [ { ...props } ... }
-    remove pmcData.entities: [ { ...props } ... }
+    add       pmcData.entities: [ { ...props } ... }
+    update    pmcData.entities: [ { ...props } ... }
+    remove    pmcData.entities: [ { ...props } ... }
 
 ```
 
