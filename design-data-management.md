@@ -42,12 +42,18 @@ HANDLING DBSYNC
 
 Currently there is no handler for the DB updates that synch data, but this is coming next. The stub code is in `data.js`, which implements the 'NET:SYSTEM_DBSYNC' message handler for:
 
-* sync **add** - calls `MIR.SyncAddedData(collections)`
-* sync **update** - calls `MIR.SyncUpdatedData(collections)`
-* sync **remove** - calls `MIR.SyncRemovedData(collections)`
+* sync **add** - calls `MIR.SyncAddedData(data)`
+* sync **update** - calls `MIR.SyncUpdatedData(data)`
+* sync **remove** - calls `MIR.SyncRemovedData(data)`
 
-The **collections** parameter is an **array of collection objects** provided through `DATAMAP.ExtractCollections()`. Each element of the collections array is an object with **colkey**, **subkey** and **value** properties:
-
+The **data** parameter is the 'NET:SYSTEM_DBSYNC' data packet received from the network, which can be converted into an **array of syncdata objects** through `DATAMAP.ExtractSyncData(data)` as follows:
+``` js
+const syncdata = DATAMA.ExtractSyncData(data);
+syncdata.forEach(item=>{
+  const { colkey, subkey, value } = item;
+  ...
+});
+```
 * `colkey` is the collection name that was updated, which can be used as a key to update the local data structure and trigger conditional logic. It is always the main collection name.
 * `subkey` is the property name within the collection. This is used for collections of the form `pmcData.entities`, where `pmcData` refers to the pmcData collection, and `entities` refers to a prop within a pmcData record.
 * `value` is the data used by the server to modify the database.
