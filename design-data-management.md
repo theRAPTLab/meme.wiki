@@ -83,13 +83,13 @@ DBSYNC RECEIVE
 
     data.cmd  colkey  subkey    value
     --------- ------- --------- ----------------------------------
-    add       pmcData:          [ { ...props } ... ]
-    update    pmcData:          [ { ...props } ... ]
-    remove    pmcData:          [ { ...props } ... ]
+    add       pmcData:          [ { ...props }, ... ]
+    update    pmcData:          [ { ...props }, ... ]
+    remove    pmcData:          [ { ...props }, ... ]
 
-    add       pmcData.entities: [ { ...props } ... }
-    update    pmcData.entities: [ { ...props } ... }
-    remove    pmcData.entities: [ { ...props } ... }
+    add       pmcData.entities: [ { ...props }, ... }
+    update    pmcData.entities: [ { ...props }, ... }
+    remove    pmcData.entities: [ { ...props }, ... }
 
 ```
 
