@@ -2,7 +2,7 @@
 
 The database is implemented using lokijs as a set of individual collections via the DATA module. Another module  DATAMAP is used to validate the data objects that are sent to the server to update these collections. Hence, to add a new collection, you just need to update the DATAMAP.DBKEYS collection, and the server/client code will automatically know about them.
 
-WRITING TO THE DATABASE
+#### WRITING TO THE DATABASE
 
 * **Data is written through `UR.DBQuery(cmd,data)`**. The `cmd` parameter is either 'add', 'remove', or 'update', and `data` is an object that contains the database collections to be modified. DATAMAP maintains the list of associated messages in its DBCMDS structure, mapping the short command name with the longer URSYS message name. For example 'add' invokes a NetCall to 'NET:SRV_DBADD'), which is the main add handler.
 
@@ -38,7 +38,7 @@ UR.DBQuery('add',{
 
 WARNING! While these methods all return the changed objects asynchronously, you should *NOT* force a database update in your optional `then()` handler. Let the DATA module do it for you, or handle it through the appropriate DBSYNC handler that eventually fires a DATA_UPDATED or BuildModel() followed by DATA_UPDATE. You can, however change **viewmodel** properties as a result of a data update that might affect the view (e.g. selected items).
 
-HANDLING DBSYNC
+#### HANDLING DBSYNC
 
 Currently there is no handler for the DB updates that synch data, but this is coming next. The stub code is in `data.js`, which implements the 'NET:SYSTEM_DBSYNC' message handler for:
 
@@ -58,8 +58,9 @@ syncdata.forEach(item=>{
 * `subkey` is the property name within the collection. This is used for collections of the form `pmcData.entities`, where `pmcData` refers to the pmcData collection, and `entities` refers to a prop within a pmcData record.
 * `value` is the data used by the server to modify the database.
 
-VALUE FORMAT EXAMPLES
+#### VALUE FORMAT EXAMPLES
 ```
+DBQUERY SEND
     cmd    colkey  subkey    value
     ------ ------- --------- ----------------------------------
     add    pmcData:          { ...props }
@@ -69,6 +70,23 @@ VALUE FORMAT EXAMPLES
     add    pmcData.entities: { id, entities: { ...props } }
     update pmcData.entities: { id, entities: { id, ...props } }
     remove pmcData.entities: { id, entities: { id } }
+
+TIP: Use DATAMAP.ExtractQueryData() on the server to extract elements
+for DB operations.
+
+
+DBSYNC RECEIVE
+    cmd    colkey  subkey    value
+    ------ ------- --------- ----------------------------------
+    add    pmcData:          [ { ...props } ... ]
+    update pmcData:          [ { ...props } ... ]
+    remove pmcData:          [ { ...props } ... ]
+
+    add    pmcData.entities: [ { ...props } ... }
+    update pmcData.entities: [ { ...props } ... }
+    remove pmcData.entities: [ { ...props } ... }
+
+TIP: Use DATAMAP.ExtractSyncData() to parse incoming sync data
 ```
 
 
