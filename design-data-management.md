@@ -71,9 +71,9 @@ DBQUERY SEND
     update    pmcData:          { id, ...props }
     remove    pmcData:          { id           }
 
-    add       pmcData.entities: { id, entities: {     ...props } }
-    update    pmcData.entities: { id, entities: { id, ...props } }
-    remove    pmcData.entities: { id, entities: { id           } }
+    add       pmcData.entities: { id, entities:{     ...props } }
+    update    pmcData.entities: { id, entities:{ id, ...props } }
+    remove    pmcData.entities: { id, entities:{ id           } }
 
 
 DBSYNC RECEIVE
