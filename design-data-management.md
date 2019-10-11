@@ -46,7 +46,7 @@ Currently there is no handler for the DB updates that synch data, but this is co
 * sync **update** - calls `MIR.SyncUpdatedData(collections)`
 * sync **remove** - calls `MIR.SyncRemovedData(collections)`
 
-The **collections** parameter is an **array of collection objects** provided through `DATAMAP.ExtractCollections()`. Each element of the collections array is an object with **colkey**, **subkey** and **valu** properties:
+The **collections** parameter is an **array of collection objects** provided through `DATAMAP.ExtractCollections()`. Each element of the collections array is an object with **colkey**, **subkey** and **value** properties:
 
 * `colkey` is the collection name that was updated, which can be used as a key to update the local data structure and trigger conditional logic. It is always the main collection name.
 * `subkey` is the property name within the collection. This is used for collections of the form `pmcData.entities`, where `pmcData` refers to the pmcData collection, and `entities` refers to a prop within a pmcData record.
