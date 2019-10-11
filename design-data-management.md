@@ -14,14 +14,13 @@ Each of the commands accept a different data input, and return the changed data.
 * Use `UR.DBQuery('update',data).then(results=>{})` to update data by id, optionally receive changed data as confirmation.
 * Use `UR.DBQuery('remove',data).then(results=>{})` to remove data by id, optionally receive the deleted objects
 
-The format of `data` are "collection keys" corresponding to DATAMAP.DBKEYS. Each key contains *EITHER* a value *OR* an array of values. The type of value depends on the command:
+The format of `data` are "collection keys" corresponding to DATAMAP.DBKEYS. Each key contains *ONLY* a value. The type of value depends on the command:
 
 * 'add' - values are **objects** *WITHOUT* an `id` property. The returned objects will have assigned ids if they are needed at the time of creation as they are inserted into the designated collection. 
 * 'update' - values are **objects** *WITH* an `id` property that are used to update specific document objects in the designated collection.
-* 'remove' - values are **integer** ids, which are used to delete the matching ids in the designated collection.
+* 'remove' - values are **objects** *WITH* an `id` prropery, which is used to delete the matching id in the designated collection.
 
-If you pass a single value to a collection defined in the `data` parameter, `UR.DBQuery` will return a single value. If you pass an array of values, you will receive an array. This is how LokiJS collection methods work; I've mirrored the behavior for consistency. 
-
+If you pass a single value to a collection defined in the `data` parameter, `UR.DBQuery` will return a single value. 
 EXAMPLE:
 ```js
 // add a value to the teachers collection
@@ -47,10 +46,27 @@ Currently there is no handler for the DB updates that synch data, but this is co
 * sync **update** - calls `MIR.SyncUpdatedData(collections)`
 * sync **remove** - calls `MIR.SyncRemovedData(collections)`
 
-The **collections** parameter is an **array of collection objects** provided through `DATAMAP.ExtractCollections()`. Each element of the collections array is an object with **colKey** and **docs** properties:
+The **collections** parameter is an **array of collection objects** provided through `DATAMAP.ExtractCollections()`. Each element of the collections array is an object with **colkey**, **subkey** and **valu** properties:
 
-* `colKey` is the collection name that was updated, which can be used as a key to update the local data structure and trigger conditional logic. It is a string that matches a value defined in DATAMAP.DBKEYS.
-* `docs` is *ALWAYS* an array of change values, corresponding to the format used to write using `UR.DBQuery()`. The array may contain only a single value, or possibly be empty, but it is always a valid array.
+* `colkey` is the collection name that was updated, which can be used as a key to update the local data structure and trigger conditional logic. It is always the main collection name.
+* `subkey` is the property name within the collection. This is used for collections of the form `pmcData.entities`, where `pmcData` refers to the pmcData collection, and `entities` refers to a prop within a pmcData record.
+* `value` is the data used by the server to modify the database.
+
+VALUE FORMAT EXAMPLES
+```
+    cmd    colkey  subkey    value
+    ------ ------- --------- ----------------------------------
+    add    pmcData:          { ...props }
+    update pmcData:          { id, ...props }
+    remove pmcData:          { id }
+
+    add    pmcData.entities: { id, entities: { ...props } }
+    update pmcData.entities: { id, entities: { id, ...props } }
+    remove pmcData.entities: { id, entities: { id } }
+```
+
+
+---
 
 
 # 2019-07-16 Classroom Admin DB Integration
