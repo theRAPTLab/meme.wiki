@@ -63,13 +63,13 @@ syncdata.forEach(item=>{
 DBQUERY SEND
     cmd    colkey  subkey    value
     ------ ------- --------- ----------------------------------
-    add    pmcData:          { ...props }
+    add    pmcData:          {     ...props }
     update pmcData:          { id, ...props }
-    remove pmcData:          { id }
+    remove pmcData:          { id           }
 
-    add    pmcData.entities: { id, entities: { ...props } }
+    add    pmcData.entities: { id, entities: {     ...props } }
     update pmcData.entities: { id, entities: { id, ...props } }
-    remove pmcData.entities: { id, entities: { id } }
+    remove pmcData.entities: { id, entities: { id           } }
 
 TIP: Use DATAMAP.ExtractQueryData() on the server to extract elements
 for DB operations.
