@@ -79,17 +79,24 @@ DBQUERY SEND
 DBSYNC RECEIVE
 
     Use DATAMAP.ExtractSyncData(data) to parse incoming sync data.
-    Returns array of objects { colkey, subkey, value }
-
+    Returns array of objects { colkey, subkey, value }, each
+    producing:
+ 
     data.cmd  colkey  subkey    value
     --------- ------- --------- ----------------------------------
-    add       pmcData:          [ { ...props }, ... ]
-    update    pmcData:          [ { ...props }, ... ]
-    remove    pmcData:          [ { ...props }, ... ]
+    add       pmcData:          { ...props }
+    update    pmcData:          { ...props }
+    remove    pmcData:          { ...props }
 
-    add       pmcData.entities: [ { ...props }, ... }
-    update    pmcData.entities: [ { ...props }, ... }
-    remove    pmcData.entities: [ { ...props }, ... }
+    add       pmcData.entities: { ...props }
+    update    pmcData.entities: { ...props }
+    remove    pmcData.entities: { ...props }
+
+    NOTE: It is possible for a single data input to produce 
+    multiple syncdata object in the output array, as 
+    the database returns an array of values from a DBQUERY
+    not a single object.
+
 
 ```
 
