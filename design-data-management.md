@@ -75,6 +75,13 @@ DBQUERY SEND
     update    pmcData.entities: { id, entities:{ id, ...props } }
     remove    pmcData.entities: { id, entities:{ id           } }
 
+DBQUERY RETURN
+
+    You should rely on DBSYNC RECEIVE to handle data-driven updates,
+    but a DBQuery() returns a Promise that also receives the updated
+    data in DBSYNC format (see below). This may be useful in some
+    cases where you need to make a local state update of a component,
+    but you can not be sure if other changed data available yet.
 
 DBSYNC RECEIVE
 
@@ -95,7 +102,6 @@ DBSYNC RECEIVE
     NOTE: It is possible for a single data input to produce multiple
     syncdata object in the output array, as the database always 
     sends sync in an array within the data packet.
-
 ```
 
 
