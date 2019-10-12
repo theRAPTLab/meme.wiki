@@ -63,7 +63,7 @@ syncdata.forEach(item=>{
 DBQUERY SEND
 
     Use DATAMAP.ExtractQueryData(data) on the server to extract
-    params. Returns array of objects { colkey, subkey, value }
+    params, which returns array of objects { colkey, subkey, value }
 
     data.cmd  colkey  subkey    value
     --------- ------- --------- ----------------------------------
@@ -78,25 +78,23 @@ DBQUERY SEND
 
 DBSYNC RECEIVE
 
-    Use DATAMAP.ExtractSyncData(data) to parse incoming sync data.
-    Returns array of objects { colkey, subkey, value }, each
-    producing:
+    Use DATAMAP.ExtractSyncData(data) to parse incoming sync data,
+    which eturns array of objects { colkey, subkey, value } as
+    follows:
  
     data.cmd  colkey  subkey    value
     --------- ------- --------- ----------------------------------
-    add       pmcData:          { ...props }
-    update    pmcData:          { ...props }
-    remove    pmcData:          { ...props }
+    add       pmcData:          { id, ...props }
+    update    pmcData:          { id, ...props }
+    remove    pmcData:          { id, ...props }
 
-    add       pmcData.entities: { ...props }
-    update    pmcData.entities: { ...props }
-    remove    pmcData.entities: { ...props }
+    add       pmcData.entities: { id, ...props }
+    update    pmcData.entities: { id, ...props }
+    remove    pmcData.entities: { id, ...props }
 
-    NOTE: It is possible for a single data input to produce 
-    multiple syncdata object in the output array, as 
-    the database returns an array of values from a DBQUERY
-    not a single object.
-
+    NOTE: It is possible for a single data input to produce multiple
+    syncdata object in the output array, as the database always 
+    sends sync in an array within the data packet.
 
 ```
 
