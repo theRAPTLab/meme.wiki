@@ -1,3 +1,10 @@
+## Catalina Notarization and Codesigning
+
+Notarization is a separate security process from codesigning. It registers your app signature, after it has been validated, with Apple's servers. The notarization process contacts Apple and then returns a 'ticket' that can be 'stapled' to your app so it can run with no network.
+
+Currently (as of Oct 18), every build system is having trouble with codesigning and notarizations. A helpful [Unity guide](https://forum.unity.com/threads/notarizing-osx-builds.588904/#post-4786748) lists some of the issues. Other Node packers like **Nexe** and **Pkg** are also having issues producing binaries that can be signed and notarization without some hacking.
+
+## Overview (old)
 While developing MEME requires a NodeJS environment, it is ultimately distributed to end users as a stand-alone macOS application so no additional technical knowledge is required to install it as was the case for NetCreate and STEP. 
 
 Creating the application from the MEME source code is called "packaging", and we have an npm script (`npm run package`) that does this for you. However, for end users to run the packaged application, it must also be **digitally signed** so it passes the security tests of the **macOS [Gatekeeper](https://en.wikipedia.org/wiki/Gatekeeper_(macOS))** subsystem. Additionally, developers may need to request additional access (e.g. to the network) through **macOS' [Sandbox](https://developer.apple.com/library/archive/documentation/Security/Conceptual/AppSandboxDesignGuide/AboutAppSandbox/AboutAppSandbox.html)** subsystem. 
