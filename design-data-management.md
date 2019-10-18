@@ -1,3 +1,19 @@
+# 2019-10-18 Id String vs Number Type Issues
+
+The database uses numeric ids for indexing/search efficiency. We rely on the numeric ids to automatically assign new ids to created objects. However, the client side's libraries tend to use strings instead of numbers:
+
+* The way we iterate over keys using `Object.keys()` will always return strings instead of numbers. Our fast lookup structures use strings as a result.
+* The graphing library we use, Graphlib, also returns its list of node ids as strings even though we are writing them as numbers, and the keys themselves are numbers.
+* The UI/HTML tends to sometimes return strings (when reading from a field) or was originally written with string ids in mind. Our original test graph uses text ids instead of numeric ids
+
+We have the following convention currently:
+
+* Client side should just assume IDs are strings, even if they are numbers. 
+* Database always uses IDs that are numbers, though it will happily accept an id in string format and then fail to find it in update and delete ops.
+* NUMBER->STRING CONVERSION: The essential `pmc-data.js` routines `InitializeModel()` and `BuildModel()` are the only places where numeric ids from the server are converted to string ids. All code that touches data through PMCDATA can safely assume that the data structures are using string ids locally.
+* STRING->NUMBER CONVERSION: Any communication with the database `server-database.js` via `UR.DBQuery()` needs to convert string ids to numbers. This is done using `Number(id)`, where id is a string representation of a number. 
+
+
 # 2019-10-04 Client-Server DB Integration
 
 The database is implemented using lokijs as a set of individual collections via the DATA module. Another module  DATAMAP is used to validate the data objects that are sent to the server to update these collections. Hence, to add a new collection, you just need to update the DATAMAP.DBKEYS collection, and the server/client code will automatically know about them.
