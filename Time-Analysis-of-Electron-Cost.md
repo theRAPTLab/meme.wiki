@@ -4,7 +4,7 @@ While I still believe that is possible, the **cost** of Electron has been *much 
 
 ## Development Cost
 
-Here's **how much time** I've spent on Electron-related activities as of October 23, 2019:
+Here's **how much time** I've spent on Electron-related activities as of October 23, 2019. See [timesheet excerpt](https://drive.google.com/open?id=15iDyb0LFi8NSYjO8DFREOaSXhJUrv1Mv) for source data.
 
 * **86 hours** total
 * subtotal **30 hours** for Electron engineering and configuration for our build process
