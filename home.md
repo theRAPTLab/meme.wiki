@@ -28,4 +28,5 @@ See [Development Updates](dev-insights) for current state of the project:
 
 ## Deployment
 
+* Deploying [Electron App](deploy-electron)
 * Placeholder for [deploying on digital ocean](deploy-do) 
