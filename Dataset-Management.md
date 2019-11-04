@@ -2,10 +2,12 @@
 
 For development, we often want to **reinitialize** the database for each run so we can reliably reproduce errors. For student trials, we want to **retain** data between runs. The way the database is initialized or reset depends on the **run mode** you are using:
 
-* npm run dev - **developer mode** - uses the `system/datasets/test` dataset, reinitializing the `runtime/test.loki` database file every time the command is run.
-* npm run electron - **developer mode** - uses the `system/datasets/meme` dataset, initializing `runtime/meme.loki` *ONCE* only if `meme.loki` is not present.
-* npm run app - **trial debug mode** - uses virtual filesystem inside the `meme.app` bundle, located in `meme.app/Contents/
-* "double-click electron app" - **normal trial mode**
+1. npm run dev - DEV MODE - uses the `system/datasets/test` dataset, reinitializing the `runtime/test.loki` database file every time the command is run.
+2. npm run electron - DEV MODE - uses the `system/datasets/meme` dataset, initializing `runtime/meme.loki` *ONCE* only if `meme.loki` is not present.
+3. npm run app - STUDENT TRIAL DEBUG MODE - uses the *virtual filesystem* inside the `meme.app` bundle, located in `meme.app/Contents/
+4. "double-click electron app" - STUDENT TRIAL STANDALONE MODE - 
+
+For student trials, you will probably be using either RUN MODE 2 or RUN MODE 4. 
 
 ## WHERE DATA IS KEPT
 
