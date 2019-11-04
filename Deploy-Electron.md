@@ -33,3 +33,17 @@ a. Send electron app (in `boilerplate/dist/meme-darwin-x64/meme.app`) to Ravit
 b. The machine running MEME may need to turn off security.
 
 I believe she should access all the resources then.
+
+
+
+
+# File Locations
+
+`npm run electron` will load the databases in `src/system/datasets/meme/`.
+
+`npm run dev` will load the databases in `src/system/datasets/test/`.
+
+I believe when you run the Electron app itself, it'll initialize the database using the data in `datasets/meme/`.
+The live / changed data is saved in the respective *.loki files in `/runtime`, e.g. `/runtime/meme.loki` and `/runtime/test.loki`.  As are the logs.  These are the files you'll want to grab.
+
+In the electron app, I believe they are in `/Contents/Resources/runtime`.
