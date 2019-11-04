@@ -1,8 +1,47 @@
-References: [merge 46](https://gitlab.com/inq-seeds/boilerplate/merge_requests/46) and [merge 58](https://gitlab.com/inq-seeds/boilerplate/merge_requests/58)
+*Excerpted from [merge 46](https://gitlab.com/inq-seeds/boilerplate/merge_requests/46) and [merge 58](https://gitlab.com/inq-seeds/boilerplate/merge_requests/58) with additional notes*
 
-This is the current information, excerpted from merge 58:
+For development, we often want to **reinitialize** the database for each run so we can reliably reproduce errors. For student trials, we want to **retain** data between runs. The way the database is initialized or reset depends on the **run mode** you are using:
 
-## FEATURE: DATASET MANAGEMENT
+* npm run dev - **developer mode** - uses the `system/datasets/test` dataset, reinitializing the `runtime/test.loki` database file every time the command is run.
+* npm run electron - **developer mode** - uses the `system/datasets/meme` dataset, initializing `runtime/meme.loki` *ONCE* only if `meme.loki` is not present.
+* npm run app - **trial debug mode** - uses virtual filesystem inside the `meme.app` bundle, located in `meme.app/Contents/
+* "double-click electron app" - **normal trial mode**
+
+## WHERE DATA IS KEPT
+
+The active database is a `.loki` file located in the `runtime` directory of dev mode and in the app bundle in 
+
+The `server-database.js` module initializes the default LokiJS file stored in the `runtime` directly. Currently, this is hardcoded to 'meme' but in the future will be settable by teacher, classroom, or location depending on the needs of the researchers for data segmentation. In the current build, however, the file is `runtime/meme.loki`. 
+
+After the database instance is loaded by LokiJS, we determine whether to (1) reset the database from the corresponding `dataset` *OR* (2) use the database as-is:
+
+
+
+## DATASET INITIALIZATION
+
+The files in a typical dataset directory have the extension `.db.js` and export their content as a CommonJS module using `module.exports`. Currently each file corresponds to one of the ADMDATA or PMCDATA properties as follows:
+```
+dataset/
+  meme/
+    classroomResources.db.js
+    classrooms.db.js
+    criteria.db.js
+    groups.db.js
+    models.db.js
+    ratingsDefinitions.db.js
+    resources.db.js
+    sentenceStarters.db.js
+    teachers.db.js
+```
+
+## HOW IT WORKS
+
+The `server-database.js` module initializes the default LokiJS file stored in the `runtime` directly. Currently, this is hardcoded to 'meme' but in the future will be settable by teacher, classroom, or location depending on the needs of the researchers for data segmentation. In the current build, however, the file is `runtime/meme.loki`. 
+
+After the database instance is loaded by LokiJS, we determine whether to (1) reset the database from the corresponding `dataset` *OR* (2) use the database as-is:
+
+
+### Loading different datasets
 
 It is now possible to **reset the database** using **different named datasets**. Currently there are three datasets provided:
 
