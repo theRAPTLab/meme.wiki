@@ -53,6 +53,8 @@ Each app is its own self-contained world, with its own datasets to initialize fr
 * When everything looks good in your Meme.App, copy it to another directory so it is not erased by the `npm run clean` command. 
 * Rename it appropriately
 
+## Technical Reference
 
+See [Dataset Management](https://gitlab.com/inq-seeds/boilerplate/-/wiki_pages/Dataset-Management)
 
 
