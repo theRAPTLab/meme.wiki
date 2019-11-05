@@ -37,14 +37,16 @@ You also
 
 ## 4. Managing the Meme.App Bundle Data
 
-Currently there is no automatic ways to handle resetting the app's internal database through a button. However, you can edit the app bundle directly.
+Currently there is no automatic ways to handle resetting the app's internal database through a button. However, you can **edit the app bundle directly.**
 
 * make sure meme.app isn't running
 * in VSC, use the file explorer to browse to `dist/meme-darwin-x64/meme.app/Contents/Resources/runtime`
 * delete the `meme.loki` file
 * use `npm run app` or double-click the meme.app again to test
 
-This will force the meme database to be rebuilt from the dataset files that are included in the app bundle. While you can also edit those files in `meme.app/Contents/Resources/app/system/datasets`, I recommend against it because of the possibility of losing those edits. Go back to step 2.
+This will force the meme database to be rebuilt from the dataset files that are included in the app bundle. 
+
+While you can also edit those files in `meme.app/Contents/Resources/app/system/datasets`, I recommend against it because of the possibility of losing those edits. Go back to step 2.
 
 ## 5. Deploying the Finished Package
 
@@ -57,4 +59,8 @@ Each app is its own self-contained world, with its own datasets to initialize fr
 
 See [Dataset Management](https://gitlab.com/inq-seeds/boilerplate/-/wiki_pages/Dataset-Management)
 
+## Alterate Way of Editing App Bundle Files
 
+CTRL-CLICK the app icon and choose SHOW PACKAGE CONTENTS
+
+![meme-app-open-contents](uploads/d20114e92a38864ea4f1929f74aebb95/meme-app-open-contents.png)
