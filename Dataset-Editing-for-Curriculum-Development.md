@@ -22,14 +22,16 @@ Add a new dataset after backing-up the old one by:
 
 ## 2. Developing your Resources in the Dev Environment
 
-* Using VSC, edit the various model files in the `src/system/datasets/meme` directory.
+* Using VSC, edit the various `.db.js` files in the `src/system/datasets/meme` directory.
 * Make sure that `runtime/meme.loki` doesn't exist by executing `npm run clean` in the VSC terminal window (`CTRL-~`)
 * Use `npm run electron` in the VSC terminal window to load the MEME dataset
 * Everytime you change a dataset file, you must run `npm run clean` before `npm run electron` to reset the database if you want to see the changes. **That will erase any saved models you may have.**
 
+You also 
+
 ## 3. Packaging the Datasets for the Electron App
 
-* Once you have your resources set correctly in the `datasets/meme` directory, you can package them into an electron app using `npm run package`. This creates the standalone app bundle in `dist/meme-darwin-x64/meme.app`
+* Once you have your `.db.js` files set correctly in the `datasets/meme` directory, you can package them into an electron app using `npm run package`. This creates the standalone app bundle in `dist/meme-darwin-x64/meme.app`
 * DO NOT MOVE THE APP BUNDLE, as the following instructions depend on it being where it is.
 * To test that the model is correct, use `npm run app` or double-click the app in the Finder to launch the server. The Electron window will appear, and you can point browsers to it.
 
