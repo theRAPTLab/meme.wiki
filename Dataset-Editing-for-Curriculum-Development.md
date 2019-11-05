@@ -9,7 +9,7 @@ CURRENT REQUIREMENTS
 
 * Run Visual Studio Code
 * FILE->OPEN WORKSPACE `meme-boilerplate.code-workspace` in the repo
-* type `CTRL-~` (tilde) to open the terminal, which will have a working path in the root level of the repo
+* type `CTRL ~` (tilde) to open the terminal, which will have a working path in the root level of the repo
 
 ## 1. Creating a Blank Database in the Dev Environment
 
@@ -23,7 +23,7 @@ Add a new dataset after backing-up the old one by:
 ## 2. Developing your Resources in the Dev Environment
 
 * Using VSC, edit the various `.db.js` files in the `src/system/datasets/meme` directory.
-* Make sure that `runtime/meme.loki` doesn't exist by executing `npm run clean` in the VSC terminal window (`CTRL-~`)
+* Make sure that `runtime/meme.loki` doesn't exist by executing `npm run clean` in the VSC terminal window (`CTRL ~`)
 * Use `npm run electron` in the VSC terminal window to load the MEME dataset
 * Everytime you change a dataset file, you must run `npm run clean` before `npm run electron` to reset the database if you want to see the changes. **That will erase any saved models you may have.**
 
