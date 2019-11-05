@@ -46,7 +46,7 @@ Currently there is no automatic ways to handle resetting the app's internal data
 
 This will force the meme database to be rebuilt from the dataset files that are included in the app bundle. While you can also edit those files in `meme.app/Contents/Resources/app/system/datasets`, I recommend against it because of the possibility of losing those edits. Go back to step 2.
 
-## Deploying the Finished Package
+## 5. Deploying the Finished Package
 
 Each app is its own self-contained world, with its own datasets to initialize from and its own meme.loki database.
 
