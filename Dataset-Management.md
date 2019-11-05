@@ -1,55 +1,50 @@
 *Excerpted from [merge 46](https://gitlab.com/inq-seeds/boilerplate/merge_requests/46) and [merge 58](https://gitlab.com/inq-seeds/boilerplate/merge_requests/58) with additional notes*
 
-For development, we often want to **reinitialize** the database for each run so we can reliably reproduce errors. For student trials, we want to **retain** data between runs. The way the database is initialized or reset depends on the **run mode** you are using:
+## Running MEME
 
-1. npm run dev - DEV MODE - uses the `system/datasets/test` dataset, reinitializing the `runtime/test.loki` database file every time the command is run.
-2. npm run electron - DEV MODE - uses the `system/datasets/meme` dataset, initializing `runtime/meme.loki` *ONCE* only if `meme.loki` is not present.
-3. npm run app - STUDENT TRIAL DEBUG MODE - uses the *virtual filesystem* inside the `meme.app` bundle, located in `meme.app/Contents/
-4. "double-click electron app" - STUDENT TRIAL STANDALONE MODE - 
+For development, we often want to **reinitialize** the database for each run so we can reliably reproduce errors. The following commands are run from the Terminal at the root of the repository:
 
-For student trials, you will probably be using either RUN MODE 2 or RUN MODE 4. 
+1. **npm run dev** - uses the `system/datasets/test` dataset, **reinitializing** the `runtime/test.loki` database file on each run. 
+2. **npm run electron** - uses the `system/datasets/meme` dataset, initializing `runtime/meme.loki` *ONCE* only if `meme.loki` is not present. After that, the `meme.loki` file is retained. 
 
-## WHERE DATA IS KEPT
+For student trials, we want to **retain** data between runs.
 
-The active database is a `.loki` file located in the `runtime` directory of dev mode and in the app bundle in 
+3. **npm run app** - uses the **virtual filesystem** inside the `meme.app` bundle, located in `meme.app/Contents/Resources/runtime/meme.loki`. As with (2), the .loki file is created if one doesn't exist, using the dataset from `meme.app/Contents/Resources/app/system/datasets/meme`
+4. "double-click electron app" - Same as (3), but without debug console information.
 
-The `server-database.js` module initializes the default LokiJS file stored in the `runtime` directly. Currently, this is hardcoded to 'meme' but in the future will be settable by teacher, classroom, or location depending on the needs of the researchers for data segmentation. In the current build, however, the file is `runtime/meme.loki`. 
+## Locating Data
 
-After the database instance is loaded by LokiJS, we determine whether to (1) reset the database from the corresponding `dataset` *OR* (2) use the database as-is:
+The **INITIAL DATASETS** are located in different places depending on which run mode you are using:
 
+* If you are using **run dev** or **run electron**, the `datasets` directories is in `repo_directory/system/datasets`. 
+* If you are running the **packaged app** through **run app** or double-clicking, the  `datasets` directory is located in `meme.app/Contents/Resources/system/datasets`. 
 
+The **RUNTIME DATABASE** and **LOG FILES** are located as follows:
 
-## DATASET INITIALIZATION
+* If you are using **run dev** or **run electron**, the `runtime` directory is in `repo_directory/runtime`. You'll find the appropriate `.loki` files here (test.loki or meme.loki) and `logs` folder here. 
+* If you are running the **packaged app**, the `runtime` directory is in `meme.app/Contents/Resources/runtime`
 
-The files in a typical dataset directory have the extension `.db.js` and export their content as a CommonJS module using `module.exports`. Currently each file corresponds to one of the ADMDATA or PMCDATA properties as follows:
-```
-dataset/
-  meme/
-    classroomResources.db.js
-    classrooms.db.js
-    criteria.db.js
-    groups.db.js
-    models.db.js
-    ratingsDefinitions.db.js
-    resources.db.js
-    sentenceStarters.db.js
-    teachers.db.js
-```
+Note: 'meme.app' is the application file, which MacOS treats as a folder inside a virtual filesystem. You can use the terminal to `cd` into it to access the datafiles and copy them out for backup. Editing the files may work as well, but we haven't tested this.
 
-## HOW IT WORKS
+## Which Datasets are Active When?
 
-The `server-database.js` module initializes the default LokiJS file stored in the `runtime` directly. Currently, this is hardcoded to 'meme' but in the future will be settable by teacher, classroom, or location depending on the needs of the researchers for data segmentation. In the current build, however, the file is `runtime/meme.loki`. 
+For **run dev**, the `test` dataset is used from `system/datasets/test`. For all other current run modes, the `meme` dataset is used.
 
-After the database instance is loaded by LokiJS, we determine whether to (1) reset the database from the corresponding `dataset` *OR* (2) use the database as-is:
+## Overriding the Default Dataset
 
+It is now possible to **reset the database** using **different named datasets**. 
 
-### Loading different datasets
+The default datasets are:
 
-It is now possible to **reset the database** using **different named datasets**. Currently there are three datasets provided:
+* `system/datasets/test` used in the **dev** run mode to reset the database to a known state every time the server is run. 
+* `system/datasets/meme` is used in all other cases to create the database if the `runtime/meme.loki` doesn't exist. After that, the database is loaded as-is on every server run. 
 
-* `system/datasets/test` is used to reset the database every time the server is run in **developer mode** using `npm run dev`
-* `system/datasets/meme` is used to initialize the database *ONCE* when running in **Electron debug mode** `npm run electron`
-* `system/datasets/_blank` is an empty model
+**For typical use**, to enable the persistent database you will use ANY RUNMODE except for 'npm run dev' which always erases the database with the contents of the `test` dataset. 
+
+* If you prefer the convenience of runtime files in the repo, use `npm run electron`
+* If you are using the packaged MEME app, then you'll either use `npm run app` or double-click the meme.app application icon in Finder. To extract the data, you have to dig into the virtual filesystem (see 
+
+*NOTE* You do NOT need to use `npm run package` to use `npm run electron`. This does not run the packaged app, but instead uses a precompiled generic electron binary for debugging. 
 
 The datasets are used ONLY for initialization of the LokiJS database files located in the `runtime/` directory. They are named based by dataset (e.g. 'runtime/test.loki' is initialized with the contents from 'system/datasets/test).
 
@@ -69,3 +64,26 @@ IMPORTANT!
 > The **runtime** directory stores the *live database and logs*, while the **datasets** directory is only used to pre-populate the database when needed (testing). 
 
 > **Don't run `npm run clean` if you have data you want to keep! It will ERASE it all with no way to get it back!**
+
+## Technically how does this work?
+
+The `server-database.js` module initializes the appropriate LokiJS file for the run mode. This file is autoupdated 3 seconds after every database change, and is stored in the appropriate `runtime` directory. 
+
+The files in a typical dataset directory have the extension `.db.js` and export their content as a CommonJS module using `module.exports`. Currently each file corresponds to one of the ADMDATA or PMCDATA properties as follows:
+```
+dataset/
+  meme/
+    classroomResources.db.js
+    classrooms.db.js
+    criteria.db.js
+    groups.db.js
+    models.db.js
+    ratingsDefinitions.db.js
+    resources.db.js
+    sentenceStarters.db.js
+    teachers.db.js
+```
+
+After the database instance is loaded by LokiJS, we determine whether to (1) reset the database from the corresponding `dataset` *OR* (2) use the database as-is.
+
+
