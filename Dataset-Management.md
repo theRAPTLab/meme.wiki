@@ -9,8 +9,9 @@ For development, we often want to **reinitialize** the database for each run so 
 
 For student trials, we want to **retain** data between runs.
 
-3. **npm run app** - uses the **virtual filesystem** inside the `meme.app` bundle, located in `meme.app/Contents/Resources/runtime/meme.loki`. As with (2), the .loki file is created if one doesn't exist, using the dataset from `meme.app/Contents/Resources/app/system/datasets/meme`
-4. "double-click electron app" - Same as (3), but without debug console information.
+3. **npm run app** - uses the **virtual filesystem** inside the `meme.app` bundle, located in `meme.app/Contents/Resources/runtime/meme.loki`. As with (2), the .loki file is created if one doesn't exist, using the dataset from `meme.app/Contents/Resources/app/system/datasets/meme`. The meme "app bundle" is created in `repo_directory/dist/meme-darwin-x64/ when you use **npm run package**.
+4. "double-click electron app" - Same as (3), but without debug console information. You can find the directory of the app by opening a Terminal window and dragging the app icon onto it.
+
 
 ## Locating Data
 
@@ -25,6 +26,17 @@ The **RUNTIME DATABASE** and **LOG FILES** are located as follows:
 * If you are running the **packaged app**, the `runtime` directory is in `meme.app/Contents/Resources/runtime`
 
 Note: 'meme.app' is the application file, which MacOS treats as a folder inside a virtual filesystem. You can use the terminal to `cd` into it to access the datafiles and copy them out for backup. Editing the files may work as well, but we haven't tested this.
+
+## Backing-up Data
+
+You can make copies of the `datasets/meme` directory and `runtime/meme.loki` file to back-up a given dataset if you are using the **npm run electron** method of running MEME.
+
+If you are running the packaged app using **npm run app** or double-clicking the Meme.app icon, the app itself able to make **copies** of the app, and it will retain its data. You can have a different app instance for each classroom, for example.
+
+
+
+---
+# APPENDICES
 
 ## Which Datasets are Active When?
 
