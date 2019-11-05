@@ -43,9 +43,11 @@ Currently there is no automatic ways to handle resetting the app's internal data
 * delete the `meme.loki` file
 * use `npm run app` or double-click the meme.app again to test
 
-This will force the meme database to be rebuilt from the dataset files that are included in the app bundle. While you can also edit those files in `meme.app/Contents/Resources/app/system/datasets`, I recommend against it. 
+This will force the meme database to be rebuilt from the dataset files that are included in the app bundle. While you can also edit those files in `meme.app/Contents/Resources/app/system/datasets`, I recommend against it because of the possibility of losing those edits. Go back to step 2.
 
 ## Deploying the Finished Package
+
+Each app is its own self-contained world, with its own datasets to initialize from and its own meme.loki database.
 
 * When everything looks good in your Meme.App, copy it to another directory so it is not erased by the `npm run clean` command. 
 * Rename it appropriately
