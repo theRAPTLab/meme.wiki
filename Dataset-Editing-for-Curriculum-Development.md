@@ -3,8 +3,7 @@ Congratulations, you're creating dataset for use in the classroom! But how do yo
 CURRENT REQUIREMENTS
 
 * You must have the MEME development environment installed
-* Recommended: Use Visual Studio Code (VSC)
-* You must be comfortable using the Terminal to copy and rename files
+* Use Visual Studio Code (VSC)
 
 **I recommend using Visual Studio Code and its built-in terminal.**
 
