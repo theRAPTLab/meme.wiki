@@ -33,7 +33,7 @@ New features since the [v1.0.0-beta release](https://gitlab.com/inq-seeds/boiler
 
 # To Install and Run
 
-Running the system involves building and packaging the application, and starting up a game server, admin interface, and student devices.  These instructions assume you're familiar with working with Node and `npm` in the terminal.
+Running the system involves building and packaging the application, and starting up a game server, admin interface, and student devices.  These instructions assume you're familiar with working with Git and Node and using `npm` in the terminal.
 
 ## I. Game Server
 
