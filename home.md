@@ -1,4 +1,4 @@
-*This is the General Home Page. Technical stuff is in the [Developer Home Page](https://gitlab.com/inq-seeds/boilerplate/-/wiki_pages/Dev-Home)*
+*This is the General Home Page. Technical stuff is in the [Developer Home Page](https://gitlab.com/inq-seeds/boilerplate/-/wikis/Dev-Home)*
 
 ---
 
