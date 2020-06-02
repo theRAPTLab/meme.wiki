@@ -29,5 +29,6 @@ Do **NOT** use `npm version xxx` as this will auto-increment, auto-tag, and auto
 
 
 
-**History**
+## History
+
 See also !92
