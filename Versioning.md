@@ -26,3 +26,8 @@ For example, if we're still adding features, we would the version to 1.2.0-alpha
 2. When ready to tag, use git to tag the release.
 
 Do **NOT** use `npm version xxx` as this will auto-increment, auto-tag, and auto-commit the version.
+
+
+
+**History**
+See also !92
