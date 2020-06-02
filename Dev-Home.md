@@ -25,6 +25,7 @@ See [Development Updates](dev-insights) for current state of the project:
 * Entry 003 [Electron Integration](dev-insights#003-electron-integration)
 * [Code Signing macOS Electron Apps](electron-code-signing)
 * [Dataset Management](Dataset-Management)
+* [Versioning](versioning)
 
 ## Deployment
 
