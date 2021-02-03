@@ -1,9 +1,9 @@
-#### [HOME](Home)
+#### [Home](Home)
 
-#### [USER MANUAL](User/User-Manual-Index)
+#### [User Manual](User/User-Manual-Index)
 * [Dataset Editing for Curriculum Development](User/Dataset-Editing-for-Curriculum-Development)
 
-#### [DEVELOPER MANUAL](Developer/Developer-Manual-Index)
+#### [Developer Manual](Developer/Developer-Manual-Index)
 
 Coding Practices
 * [Workflow for New Developers](Developer/Workflow-for-New-Developers)
@@ -23,3 +23,12 @@ Background
 * [Developer Colophon](Developer/Developer-Colophon)
 * [URSYS messaging future upgrades](Developer/URSYS-messaging-future-upgrades)
 * [Time Analysis of Electron Cost](Developer/Time-Analysis-of-Electron-Cost)
+
+Design Notes
+* [Dev Insights](Developer/Dev-Insights)
+* [Design Data Management](Developer/Design-Data-Management)
+* [Student Login](Developer/Student-Login)
+* [Reference Build Differences](Developer/Reference-Build-Differences)
+* [Design Settings Manager](Developer/Design-Settings-Manager)
+
+[All Wiki Pages](https://gitlab.com/inq-seeds/boilerplate/-/wikis/pages)
