@@ -18,6 +18,7 @@ Deploying
 * [Electron Code Signing](Developer/Electron-Code-Signing)
 * [Electron on Windows](Developer/Electron-on-Windows)
 * [Digital Ocean Deployment](Developer/Digital-Ocean-Deployment)
+* [Updating MEME for 2021+](Developer/Tooling-Updates-2021)
 
 Background
 * [Developer Colophon](Developer/Developer-Colophon)
