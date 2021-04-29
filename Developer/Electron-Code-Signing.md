@@ -108,6 +108,9 @@ running the app with console output to the mac terminal is done through `npm run
 codesign -dvv ./dist/meme-darwin-x64/meme.app        // verify that the app is signed
 ./dist/meme-darwin-x64/meme.app/Contents/MacOS/meme  // run app from console
 ```
+## Troubleshooting
+
+* this [answer on stack exchange](https://stackoverflow.com/a/16038076) goes into detail about confirming that your DeveloperID is actually installed and how to pass it to `codesign` using its SHA-1
 
 ## Exporting Certificates
 
