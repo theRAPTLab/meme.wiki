@@ -7,6 +7,8 @@ I've started to look into what it would take to keep the MEME tool running. This
 
 ### Review in 2021
 
+_april 29, 2021_
+
 Using MBP15R (late 2013) with Big Sur 11.3, zsh, with current development tool stack of `nvm` and `xcode commandline tools` 
 
 1. `nvm use` followed by `npm ci` followed by `npm run dev` works
