@@ -31,5 +31,6 @@ Design Notes
 * [Student Login](Developer/Student-Login)
 * [Reference Build Differences](Developer/Reference-Build-Differences)
 * [Design Settings Manager](Developer/Design-Settings-Manager)
+* [Why Electron?](Developer/Why-Electron)
 
 [All Wiki Pages](https://gitlab.com/inq-seeds/boilerplate/-/wikis/pages)
