@@ -115,7 +115,7 @@ codesign -dvv ./dist/meme-darwin-x64/meme.app        // verify that the app is s
 ## Exporting Certificates
 
 Notes from Ben
-```
+
 In order to codesign an application that is not going to be delivered in the Apple Store, you need to have a "Developer ID Application" certificate on your computer.
 
 Only the account holder of the apple developer program can create a new "Developer ID Application" certificate.
@@ -126,24 +126,24 @@ Eric has already created two "Developer ID Application" certificates, so we don'
 
 In order to set it up on your machine you must:
 
-Make sure you have an Apple ID account.
-Make sure your Apple ID is added to the Inquirium developer account.  (Eric can invite you).
-Ask Eric to export:
-Developer ID Application certificate
-Mac Developer ID Application private key
-(see https://stackoverflow.com/questions/12867878/missing-private-key-in-the-distribution-certificate-on-keychain -- select both items and select "Export 2 items...")
-He will email the `.p12` file to you.
-Double click the `.p12` file to install it.
-Verify that the certificate is valid:
-Start XCode
-Go to Preferences > Accounts > <your apple id>
-Make sure that "Inquirium LLC" is listed as part of your team.
-Select "Inquirium LLC" and click "Manage Certificates..."
-You should see "Developer ID Application" with no errors.
-Verify that you have a working security identity
-Go to Terminal
-Type `security find-identity -p codesigning -v`
-You should see something like this:
+1. Make sure you have an Apple ID account.
+1. Make sure your Apple ID is added to the Inquirium developer account.  (Eric can invite you).
+1. Ask Eric to export:
+  * Developer ID Application certificate
+  * Mac Developer ID Application private key
+   (see https://stackoverflow.com/questions/12867878/missing-private-key-in-the-distribution-certificate-on-keychain -- select both items and select "Export 2 items...")
+1. He will email the `.p12` file to you.
+1. Double click the `.p12` file to install it.
+1. Verify that the certificate is valid:
+1. Start XCode
+1. Go to Preferences > Accounts > <your apple id>
+1. Make sure that "Inquirium LLC" is listed as part of your team.
+1. Select "Inquirium LLC" and click "Manage Certificates..."
+1. You should see "Developer ID Application" with no errors.
+1. Verify that you have a working security identity
+1. Go to Terminal
+1. Type `security find-identity -p codesigning -v`
+1. You should see something like this:
   1) XXXXXXXXXXXXXXXF7A5XXXE6D302XXXXXXXXXXX9 "Mac Developer: blah@gmail.com (XXXXXXXXXX)"
   2) XXXXXXXXXXXXXXX04XXXXXXXXXXXXXXXXXXXXXX9 "Developer ID Application: blah LLC (XXXXXXXXX)"
      2 valid identities found
@@ -153,4 +153,3 @@ Other references:
 * https://developer.apple.com/macos/distribution/
 * https://help.apple.com/developer-account/#/dev04fd06d56
 * https://helpnet.flexerasoftware.com/installanywhere2017/Content/helplibrary/OSX-GetCert.htm
-```
