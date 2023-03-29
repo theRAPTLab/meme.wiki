@@ -57,7 +57,7 @@ Each app is its own self-contained world, with its own datasets to initialize fr
 
 ## Technical Reference
 
-See [Dataset Management](https://gitlab.com/inq-seeds/boilerplate/-/wiki_pages/Dataset-Management)
+See [Dataset Management](/Developer/Dataset-Management)
 
 ## Alterate Way of Editing App Bundle Files
 
