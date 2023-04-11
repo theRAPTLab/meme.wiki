@@ -23,7 +23,9 @@ a. Pull your db commits (if they're not in your local repo)
 
 b. Download and place resources in the `boilerplate/src/app-web/static/dlc`
 
-c. Run the packager: `npm run package`
+c. Make sure you're using the right version of node: `nvm use`
+
+d. Run the packager: `npm run package`
 
 
 # III. Deploy
