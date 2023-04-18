@@ -1,5 +1,11 @@
 ## Catalina Notarization and Codesigning
 
+See [README-signing.md](https://gitlab.com/inq-seeds/boilerplate/-/blob/dev-src/signnotarize/README-signing.md) for current instructions (as of April 2023).
+
+These instructions are the original ca. 2020 instructions.
+
+---
+
 Notarization is a separate security process from codesigning. It registers your app signature, after it has been validated, with Apple's servers. The notarization process contacts Apple and then returns a 'ticket' that can be 'stapled' to your app so it can run with no network.
 
 Currently (as of Oct 18), every build system is having trouble with codesigning and notarizations. A helpful [Unity guide](https://forum.unity.com/threads/notarizing-osx-builds.588904/#post-4786748) lists some of the issues. Other Node packers like **Nexe** and **Pkg** are also having issues producing binaries that can be signed and notarization without some hacking.
@@ -120,19 +126,15 @@ In order to codesign an application that is not going to be delivered in the App
 
 Only the account holder of the apple developer program can create a new "Developer ID Application" certificate.
 
-Inquirium has a master Apple Developer account (username `xxxxx`, email `xxxx`).  Eric is the account holder.
-
-Eric has already created two "Developer ID Application" certificates, so we don't need to create any new ones.  To set up your machine, you need to ask Eric to export the certificate for you so that you can install it locally.
-
 In order to set it up on your machine you must:
 
 1. Make sure you have an Apple ID account.
-1. Make sure your Apple ID is added to the Inquirium developer account.  (Eric can invite you).
-1. Ask Eric to export:
+1. Make sure your Apple ID is added to the Inquirium developer account.
+1. Export:
   * Developer ID Application certificate
   * Mac Developer ID Application private key
    (see https://stackoverflow.com/questions/12867878/missing-private-key-in-the-distribution-certificate-on-keychain -- select both items and select "Export 2 items...")
-1. He will email the `.p12` file to you.
+1. Download the `.p12` file.
 1. Double click the `.p12` file to install it.
 1. Verify that the certificate is valid:
 1. Start XCode
