@@ -1,5 +1,24 @@
 *Excerpted from [merge 46](https://gitlab.com/inq-seeds/boilerplate/merge_requests/46) and [merge 58](https://gitlab.com/inq-seeds/boilerplate/merge_requests/58) with additional notes*
 
+## Overview
+
+Dataset management is a little complicated for historical reasons as we had different needs:
+* In early development, there was no UI for creating and editing the different database tables being used, so we would dynamically populate a Loki database from `*.db.json` files.
+* Later in development, we needed a way to reliably spin up specific database states for testing, so with each `npm run dev`, the database was re-initialized.
+* For production and piloting with students we needed a database that would save student values and persist between runs.
+
+These different approaches are reflected in the different startup methods.
+
+| for | command | built from  | database file |
+| --- | ---     | ---         | ---           |
+| Development | `npm run dev` | `system/datasets/test/*.db.json` | `runtime/test.loki`* |
+| Electron from Command Line | `npm run electron` | `meme.loki` or if not exist, `system/datasets/meme/*.db.json` | `runtime/meme.loki`* |
+| Production from Command Line | `npm run app` |  `meme.loki` or if not exist, `system/datasets/meme/*.db.json`  | `runtime/meme.loki`* |
+| Production from Electron App | Double-click `meme.app` |  `meme.loki` or if not exist, `system/datasets/meme/*.db.json`  | `runtime/meme.loki`* |
+
+* NOTE historically the `runtime` directory was in `repo_directory/runtime`.  With the Electron code signing release (as of April 2023), the runtime directory for the built Electron app is in `~/Documents/MEME/db`.
+
+
 ## Running MEME
 
 For development, we often want to **reinitialize** the database for each run so we can reliably reproduce errors. The following commands are run from the Terminal at the root of the repository:
