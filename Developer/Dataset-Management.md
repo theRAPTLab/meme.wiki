@@ -5,7 +5,7 @@
 Dataset management is a little complicated for historical reasons as we had different needs:
 * In early development, there was no UI for creating and editing the different database tables being used, so we would dynamically populate a Loki database from `*.db.json` files.
 * Later in development, we needed a way to reliably spin up specific database states for testing, so with each `npm run dev`, the database was re-initialized.
-* For production and piloting with students we needed a database that would save student values and persist between runs.
+* For production and piloting with students we needed a database that would save student values and persist between runs.  Yet we also needed  a fallback to create a new DB if one didn't already exist, so for production scripts, if `meme.loki` did not exist, the app would automatically generate one from the `*.db.json` files in `system/datasets/meme/*`.
 
 These different approaches are reflected in the different startup methods.
 
