@@ -12,7 +12,7 @@ These different approaches are reflected in the different startup methods.
 | for | command | built from  | database file |
 | --- | ---     | ---         | ---           |
 | Development | `npm run dev` | `system/datasets/test/*.db.json` | `runtime/test.loki`* |
-| Electron from Command Line | `npm run electron` | `meme.loki` or if not exist, `system/datasets/meme/*.db.json` | `runtime/meme.loki`* |
+| Electron Debug from Command Line -- *does not rebuild* | `npm run electron` | `meme.loki` or if not exist, `system/datasets/meme/*.db.json` | `runtime/meme.loki`* |
 | Production from Command Line | `npm run app` |  `meme.loki` or if not exist, `system/datasets/meme/*.db.json`  | `runtime/meme.loki`* |
 | Production from Electron App | Double-click `meme.app` |  `meme.loki` or if not exist, `system/datasets/meme/*.db.json`  | `runtime/meme.loki`* |
 
