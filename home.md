@@ -1,3 +1,9 @@
+2023-06-28 UPDATE: NOTE that this wiki was ported from gitlab.com. As a result there are many broken links. Your best bet is to use the sidebar to view all pages.
+
+NOTE: GitLab-originated "Merge Requests" are in the github repo as "Issues" labeled "gitlab merge request".
+
+---
+
 #### Major Releases
 * v1.3.0 -- 2/2021
 * [v1.2.0](https://gitlab.com/inq-seeds/boilerplate/-/tags/v1.2.0-final) -- 6/5/2020 for the Fall 2020 studies.
