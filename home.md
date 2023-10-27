@@ -10,14 +10,14 @@ NOTE: GitLab-originated "Merge Requests" are in the github repo as "Issues" labe
 * [v1.1.0](https://gitlab.com/inq-seeds/boilerplate/-/tags/v1.1.0-final) -- 2/11/2020 for the February 2020 IU study.
 * [v1.0.0](https://gitlab.com/inq-seeds/boilerplate/-/tags/v1.0.0-final) -- 11/19/2019 for the November 18, 2019 Rutgers study
 
-#### [USER MANUAL](User/User-Manual-Index)
+#### [USER MANUAL](User-Manual-Index)
 
 General instructions for researchers setting up MEME applications.  This assumes some degree of technical knowledge.
 
 If you would like to try MEME in your setting, please contact ??? for instructions.
 
 
-#### [DEVELOPER MANUAL](Developer/Developer-Manual-Index)
+#### [DEVELOPER MANUAL](Developer-Manual-Index)
 
 The developer manual covers 
 * setting up and running the code
