@@ -25,6 +25,11 @@ The developer manual covers
 * building and deploying Electron apps
 * background technical information
 
+#### REPO HISTORY
+* Created 2018:  [https://gitlab.com/inq-seeds/moved2github-boilerplate](https://gitlab.com/inq-seeds/moved2github-boilerplate)
+* Migrated from GitLab 2023: [https://github.com/theRAPTLab/meme/](https://github.com/theRAPTLab/meme/)
+* Forked 2024: [https://github.com/theRAPTLab/meme-2023](https://github.com/theRAPTLab/meme-2023)
+
 ---
 
 # GitHub Wiki Editing Tips
