@@ -1,32 +1,35 @@
 ---
-# Table of Contents
+## TABLE OF CONTENTS
 
-1. [Overview](#overview)
-2. [Repo Paths](#repo-paths)
-3. [Current Running Project Database Paths](#current-running-project-database-paths)
-4. [Prepare Resources](#prepare-resources)
+- [Preparing an Electron Build](#preparing-an-electron-build)
+
+- [Overview](#overview)
+- [Repo Paths](#repo-paths)
+- [Current Running Project Database Paths](#current-running-project-database-paths)
+- [Prepare Resources](#prepare-resources)
     - [Adding Resources](#how-do-i-add-resources-and-their-corresponding-urls-in-the-resource-editor)
         - [Local Server Resources](#local-server-resources)
         - [Electron App Resources](#electron-app-resources)
-5. [Prepare Default Template](#prepare-default-template)
+- [Prepare Default Template](#prepare-default-template)
     - [Project Creation and Storage](#how-are-projects-created-by-default-and-where-are-they-stored)
     - [Creating a New Template](#how-do-i-create-a-template-for-new-projects)
         - [Duplicating the Distribution Folder](#a-duplicate-the-dist-memeloki)
         - [Cloning the Meme.loki](#b-clone-the-memeloki)
         - [Editing DB.js Files](#c-edit-repodirtemplatesmemedbjs-files)
-6. [Prepare Distribution Files](#prepare-distribution-files)
-    - [Decide on a Template](#1-decide-on-a-template)
-    - [Prepare Resources](#2-prepare-resources)
-    - [Customize Starting Project](#3-customize-starting-project)
-    - [Package and Sign](#4-package-and-sign)
-    - [Fix Quarantine Flag (macOS)](#5-fix-quarantine-flag-macos)
-    - [Test Other Computers](#6-test-other-computers)
-    - [Zip, Copy, and Distribute](#7-zip-copy-and-distribute)
-7. [PR Test Instructions](#pr-test-instructions)
+- [Prepare Distribution Files](#prepare-distribution-files)
+    - [Decide on a Template](#decide-on-a-template)
+    - [Prepare Resources](#prepare-resources-1)
+    - [Customize Starting Project](#customize-starting-project)
+    - [Package and Sign](#package-and-sign)
+    - [Fix Quarantine Flag (macOS)](#fix-quarantine-flag-macos)
+    - [Test Other Computers](#test-other-computers)
+    - [Zip, Copy, and Distribute](#zip-copy-and-distribute)
+- [PR Test Instructions](#pr-test-instructions)
     - [Test Basic Paths](#test-basic-paths)
     - [Test Creating a Blank Database with Templates](#test-create-a-blank-database-with-templates_blank)
     - [Test Default Templates](#test-with-default-templatestest-template-folder)
     - [Test Copy Distribution](#test-copy-distribution)
+
 ---
 
 # Preparing an Electron Build
