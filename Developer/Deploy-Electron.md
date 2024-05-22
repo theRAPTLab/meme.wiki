@@ -2,7 +2,6 @@
 ## TABLE OF CONTENTS
 
 - [Preparing an Electron Build](#preparing-an-electron-build)
-
 - [Overview](#overview)
 - [Repo Paths](#repo-paths)
 - [Current Running Project Database Paths](#current-running-project-database-paths)
