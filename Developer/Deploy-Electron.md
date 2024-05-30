@@ -302,7 +302,7 @@ If you want to add a starting demo project, login and create a model.
 
 ### 4. Package and Sign
 
-Please refer to [README-signing.md](../../blob/dev/README-signing.md) for detailed instructions on Code Signing and Notarization.
+Please refer to [README-signing.md](../blob/dev/README-signing.md) for detailed instructions on Code Signing and Notarization.
 
 ```
 npm run electron   # build the `meme.loki` file from `*.db.js` files and run Electron locally
